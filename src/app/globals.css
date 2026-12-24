@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme: dark navy by default, off-white alternative ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: #05080f;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --solid: #0c1322;
+  --nav: rgba(10, 16, 30, 0.72);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f5f7fa;
+  --muted: #9dabc0;
+  --accent: #5eead4;
+  --accent2: #7db8ff;
+  --onAccent: #03140f;
+  --chip: rgba(255, 255, 255, 0.07);
+  --grid-dot: rgba(255, 255, 255, 0.09);
+  --specular: rgba(255, 255, 255, 0.09);
+  --shadow: 0 12px 44px rgba(0, 0, 0, 0.42);
+  --glow: rgba(94, 234, 212, 0.28);
+  --blobA: 0.32;
+  --blobB: 0.24;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #f6f7f9;
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --solid: #ffffff;
+  --nav: rgba(255, 255, 255, 0.78);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --text: #111827;
+  --muted: #525c6b;
+  --accent: #0b7a70;
+  --accent2: #2457d6;
+  --onAccent: #ffffff;
+  --chip: rgba(15, 23, 42, 0.055);
+  --grid-dot: rgba(15, 23, 42, 0.09);
+  --specular: rgba(255, 255, 255, 0.8);
+  --shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
+  --glow: rgba(11, 122, 112, 0.22);
+  --blobA: 0.22;
+  --blobB: 0.18;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+[data-theme='dark'] .i-moon,
+:root:not([data-theme]) .i-moon { display: none; }
+[data-theme='light'] .i-sun { display: none; }
+
+/* Subtle architectural dot grid for hero backdrop */
+.hero-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Specular top highlight for glass panels */
+.glass-edge {
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+}
+
+/* Hide scrollbars cleanly inside horizontal pill strips */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Remove redundant bottom divider on last table row */
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Motion ---------- */
+@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(70px, 40px, 0) scale(1.14); } }
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--glow); } 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes flow { to { stroke-dashoffset: -10; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rv { from { opacity: 0; transform: translateY(34px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.975); } to { opacity: 1; transform: none; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(96px); animation: drift 18s ease-in-out infinite; }
+.shine {
+  background: linear-gradient(100deg, var(--accent), var(--accent2), var(--accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+.dot { animation: pulse 2s ease-out infinite; }
+.mq { display: flex; gap: 56px; width: max-content; animation: ticker 45s linear infinite; }
+.mq:hover { animation-play-state: paused; }
+
+.hero-rise {
+  animation: riseIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-d1 { animation-delay: 80ms; }
+.hero-d2 { animation-delay: 160ms; }
+.hero-d3 { animation-delay: 240ms; }
+
+/* Project card: lift, glow, specular edge, and cursor-follow spotlight (--mx / --my set by CardGlow) */
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s, box-shadow 0.38s, background 0.35s;
+  animation: pop 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at 50% -10%, var(--glow), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent) !important;
+  box-shadow: 0 28px 64px -24px var(--glow), inset 0 1px 0 var(--specular);
+}
+.card:hover::before { opacity: 1; }
+.card:hover::after { opacity: 0.9; }
+.go { transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, color 0.35s; }
+.card:hover .go { transform: translateX(3px) rotate(-45deg); background: var(--accent); color: var(--onAccent); }
+.tile {
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s, box-shadow 0.38s;
+}
+.tile:hover { transform: translateY(-4px); border-color: var(--accent) !important; box-shadow: 0 22px 48px -24px var(--glow), inset 0 1px 0 var(--specular); }
+.lift {
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s, box-shadow 0.38s;
+}
+.lift:hover { transform: translateY(-5px); border-color: var(--accent) !important; box-shadow: 0 24px 52px -24px var(--glow), inset 0 1px 0 var(--specular); }
+.row { transition: background 0.25s; }
+.row:hover { background: var(--chip); }
+
+/* Journey flow */
+.jr { display: grid; gap: 14px; position: relative; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.jr-line { position: absolute; left: 6%; right: 6%; top: 38px; height: 2px; background: var(--accent); opacity: 0.55; transform-origin: 0 50%; list-style: none; }
+@media (max-width: 900px) { .jr { grid-template-columns: 1fr; } .jr-line { display: none; } }
+
+/* Architecture diagram (SVG) */
+.svg-node { fill: var(--glass); stroke: var(--line-strong); transition: stroke 0.25s; }
+.svg-kind { fill: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.svg-title { fill: var(--text); font-size: 17px; font-weight: 700; }
+.svg-note { fill: var(--muted); font-size: 13px; }
+.svg-edge { stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.svg-edge.dashed { stroke-dasharray: 5 5; animation: flow 1s linear infinite; }
+
+/* Scroll-driven motion: Chromium today, a plain static page everywhere else */
+.prog { display: none; }
+@supports (animation-timeline: view()) {
+  .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  .jr-line { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+  .prog {
+    display: block; position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 50;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform-origin: 0 50%;
+    animation: grow linear both; animation-timeline: scroll(root);
+  }
+}
+
+/* Only follow the cursor on devices that have one */
+@media (hover: none) { .card::after { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob, .shine, .dot, .mq, .card, .rv, .jr-line, .prog, .svg-edge.dashed, .hero-rise { animation: none !important; }
+  .card, .tile, .lift, .go, .row { transition: none; }
+  .card:hover, .tile:hover, .lift:hover { transform: none; }
+  .card::after { display: none; }
+  .mq { flex-wrap: wrap; width: auto; }
+}

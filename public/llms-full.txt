@@ -1,0 +1,198 @@
+# Shikhar Singh — AI & Automation Portfolio
+
+> I turn manual business processes into AI-assisted automations, built on Google Cloud.
+
+- **Name:** Shikhar Singh
+- **Role:** Website manager and digital automation engineer, JioFinance
+- **Canonical URL:** https://shikharsingh87.github.io/
+- **LinkedIn:** https://www.linkedin.com/in/shikharsingh87/
+- **GitHub:** https://github.com/shikharsingh87
+- **Core Stack:** Gemini 2.5 Flash, Vertex AI, Cloud Run, Apps Script, Firestore, Document AI, Gemini Vision, Google Chat, Firebase, Playwright, Secret Manager, Sheets API
+
+## About
+I manage the website and app for JioFinance and build the automations around them: email-triggered workflows, chat bots, dashboards and monitoring, mostly on Google Cloud with Gemini as the reasoning layer. Every project keeps a human in the loop and an audit trail behind it.
+
+## Engineering Principles
+- **01. Email or chat as the front door:** People start work where they already are, in an inbox or a chat space, not in a new tool.
+- **02. Gemini as the reasoning layer:** The model reads, extracts and plans. Deterministic code does the exact work.
+- **03. Humans approve before anything is final:** Maker-checker loops keep a person accountable for every decision.
+- **04. Everything is audit-logged:** Every step lands in a log, so any number or action can be traced back to its source.
+
+## Projects (12)
+- [BRN Generation Service](https://shikharsingh87.github.io/projects/brn/) (Live · Veere automations): Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.
+- [Veere InvoiceReader](https://shikharsingh87.github.io/projects/invoice/) (Designed · Veere automations): Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
+- [Spreadsheet AI Bot](https://shikharsingh87.github.io/projects/sheetbot/) (Live · Veere automations): Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
+- [Digital Business Card System](https://shikharsingh87.github.io/projects/bizcard/) (Live · Veere automations): An email request becomes a live personal card page, reachable by tapping an NFC sticker.
+- [Payment Command Center](https://shikharsingh87.github.io/projects/paycc/) (Live · Data and operations platforms): One dashboard that shows where every purchase request, order, bill and payment stands, and who is holding it up.
+- [Domain Monitoring Platform](https://shikharsingh87.github.io/projects/domains/) (Designed · Data and operations platforms): One view of DNS records, security posture and renewals across roughly sixteen hundred domains.
+- [Investor Complaint Automation](https://shikharsingh87.github.io/projects/complaints/) (Designed · Data and operations platforms): Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.
+- [BENPOS File Ingestion Pipeline](https://shikharsingh87.github.io/projects/benpos/) (Live · Data and operations platforms): Very large registry files arrive in Drive on their own, without anyone downloading and re-uploading them.
+- [Site Integrity and SEO Monitoring Bot](https://shikharsingh87.github.io/projects/siteint/) (Designed · Builder tools): Catches silent breakages on a production financial website before customers do.
+- [Automated App Build Testing Platform](https://shikharsingh87.github.io/projects/buildtest/) (Designed · Builder tools): Paste a build link, pick what to test, and get a report, without needing access to every partner platform.
+- [Log Finder Dashboard](https://shikharsingh87.github.io/projects/logfinder/) (Built · Builder tools): Teammates search production logs in plain English, without needing their own logging-tool accounts.
+- [Rich Push Banner Automation](https://shikharsingh87.github.io/projects/banner/) (Built · Builder tools): A marketing request form becomes a ready push-notification banner with almost no design effort.
+
+## Full Case Study Digest
+- [llms-full.txt](https://shikharsingh87.github.io/llms-full.txt)
+
+---
+
+## Detailed Case Studies
+
+### 1. BRN Generation Service (Live)
+- **URL:** https://shikharsingh87.github.io/projects/brn/
+- **Category:** Veere automations
+- **Tags:** Email-triggered, Gemini-powered
+- **Outcome:** Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.
+- **Problem:** Raising a goods receipt note meant reading long email threads and PDFs, copying vendor and line-item details into a template, chasing an approver, and saving the result by hand. It was slow, error-prone, and hard to audit.
+- **Solution:** A serverless workflow that starts from a forwarded email and ends with a filed, approved PDF.
+- **Capabilities:** Reads whole threads and attached PDFs, with OCR for scanned files | Extracts vendor and line items into structured data | Generates an HTML draft preview before anything is final | Runs a maker-checker approval loop | Saves the final PDF to the requester's own Drive workspace
+- **Stack:** Gmail labels + Apps Script (Ingestion and orchestration of the whole flow); Vertex AI, Gemini 2.5 Flash (Extracts structured data from messy threads and documents); OCR (Reads scanned PDFs so image-only files are not a dead end); Google Sheets (Data store and audit log, at user and admin level); Google Drive (Stores each requester's final PDFs in their own workspace); One service account identity (The identity the automation runs as)
+- **Business Impact:** Time saved: removes manual retyping and cuts turnaround from days to minutes | Errors avoided: details come from the source thread, not from copy and paste | Control gained: finance gets a complete audit trail
+- **Engineering Highlights:** Maker-checker approval loop keeps a human accountable for every document | Per-user storage keeps each requester's data separated | Dual-level logging separates what a user sees from what an admin sees | Fully serverless, with no servers to maintain
+- **Skills:** LLM document extraction, OCR, Workflow orchestration, Approval design, Audit logging
+
+### 2. Veere InvoiceReader (Designed)
+- **URL:** https://shikharsingh87.github.io/projects/invoice/
+- **Category:** Veere automations
+- **Tags:** Email-triggered, Gemini-powered
+- **Outcome:** Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
+- **Problem:** The admin team received invoices by email as PDFs of every quality, then keyed the fields into trackers by hand.
+- **Solution:** A shared-inbox pipeline that reads each invoice, writes the structured fields to a sheet, and gives the team a dashboard to review and correct them. Design is done and the build is in progress.
+- **Capabilities:** Two-engine extraction: Document AI for text PDFs, Gemini Vision for scans and Indian GST fields | About ninety-five structured fields written per invoice | A review and correct dashboard for the team | An audit log tab for every action
+- **Stack:** Apps Script (Picks up emails and orchestrates the flow); Document AI (Parses text-based PDFs); Gemini Vision (Handles scans and Indian GST-specific fields); Google Sheets (Holds the structured rows and the audit log); AppSheet (Phase one review dashboard); Cloud Run with React (Phase two admin portal)
+- **Business Impact:** Invoice data entry becomes review instead of typing | Every number traces back to its source email
+- **Engineering Highlights:** Two-engine extraction picks the right tool for clean versus scanned documents | The Gmail message ID gives full traceability without copying files around | The phased plan starts no-code and graduates to Cloud Run only when needed
+- **Skills:** Document AI, Multimodal prompting, Schema design, Phased delivery
+
+### 3. Spreadsheet AI Bot (Live)
+- **URL:** https://shikharsingh87.github.io/projects/sheetbot/
+- **Category:** Veere automations
+- **Tags:** Chat bots, Gemini-powered
+- **Outcome:** Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
+- **Problem:** Teams needed quick calculations and cleanups on sheets but did not want to write formulas, and nobody trusts a tool that overwrites their data.
+- **Solution:** A Google Chat bot that turns a plain-English instruction into an execution plan, then runs that plan against the sheet without touching the original data.
+- **Capabilities:** A slash command takes a sheet link and an instruction | Gemini produces an execution plan, not raw edits | Results are written to new columns or tabs only | A reply card summarises what the bot did
+- **Stack:** Google Chat app (The front door: slash command and replies); Vertex AI, Gemini 2.5 Flash (Turns an instruction into an execution plan); Google Sheets API (Reads the sheet and writes new columns or tabs); Card V2 interface (Shows a summary of what the bot did); Audit log sheet (Records every action)
+- **Business Impact:** Spreadsheet work in plain language | Zero risk to original data
+- **Engineering Highlights:** The model plans and deterministic code executes, which makes behaviour predictable | Non-destructive writes mean mistakes are always reversible | Every action is audit-logged
+- **Skills:** LLM planning, Tool-use design, Safe automation, Conversational UI
+
+### 4. Digital Business Card System (Live)
+- **URL:** https://shikharsingh87.github.io/projects/bizcard/
+- **Category:** Veere automations
+- **Tags:** Email-triggered, Pipelines
+- **Outcome:** An email request becomes a live personal card page, reachable by tapping an NFC sticker.
+- **Problem:** Giving everyone in an organisation a consistent, branded digital card would normally mean design work for each person.
+- **Solution:** An email-driven provisioning flow that creates a profile, syncs it to a fast read layer and serves it as a card page on its own subdomain.
+- **Capabilities:** A labelled email starts the request | A profile row and a photo folder are provisioned automatically | A secured webhook syncs the profile to Firestore | The card is served by username and opens on an NFC tap
+- **Stack:** Gmail + Apps Script (Take the request and provision the profile); Google Sheets (Master list of profiles); Google Drive (Holds each person's photo); Cloud Run (Hosts the secured webhook and serves cards); Firestore (Stores profiles for fast reads); Bearer-token auth (Protects the webhook)
+- **Business Impact:** Consistent branded cards for the whole organisation | No design work per person
+- **Engineering Highlights:** Clean separation between the Workspace front end and the Cloud Run service | A secured webhook protects profile writes | Firestore acts as a fast read layer
+- **Skills:** Serverless APIs, Webhook security, Identity and provisioning, Hardware tie-in
+
+### 5. Payment Command Center (Live)
+- **URL:** https://shikharsingh87.github.io/projects/paycc/
+- **Category:** Data and operations platforms
+- **Tags:** Dashboards, Pipelines
+- **Outcome:** One dashboard that shows where every purchase request, order, bill and payment stands, and who is holding it up.
+- **Problem:** Procurement data lived in four separate exports from an internal procurement platform. Nobody could see a full chain from request to payment, or which approver was the bottleneck.
+- **Solution:** A web dashboard on top of one stitched table that links every request, order, bill and payment into a single chain.
+- **Capabilities:** Four platform exports loaded into a secure bot-owned workbook | A bookmarklet captures approval timelines | One table of about seventy-four columns, one row per chain | Funnel, approval times, entity pipeline, slowest stages and person workload
+- **Stack:** Google Apps Script web app (Serves the dashboard and runs the stitching); Google Sheets (The data layer); Bookmarklet scraper (Captures approval timelines in the browser); Plain HTML front end (Shows the lifecycle and workload views)
+- **Business Impact:** Finance leaders see stuck approvals and slow stages in one place | Every step has an audit trail
+- **Engineering Highlights:** A one-big-table design makes a messy multi-source join queryable | Raw data sits only on a bot account, for privacy | Timezone handling is explicit | Linking rules never guess from ID prefixes, after a real mislabelling lesson
+- **Skills:** Data modelling, ETL, Dashboards, Data privacy, Debugging at scale
+
+### 6. Domain Monitoring Platform (Designed)
+- **URL:** https://shikharsingh87.github.io/projects/domains/
+- **Category:** Data and operations platforms
+- **Tags:** Dashboards, Monitoring
+- **Outcome:** One view of DNS records, security posture and renewals across roughly sixteen hundred domains.
+- **Problem:** Domain information was split across a registrar, a security monitoring vendor and a renewals partner, with no API or scheduled export from two of them, only manual CSVs.
+- **Solution:** A role-based Google Cloud web app that merges registrar and vendor data and flags security gaps and upcoming renewals.
+- **Capabilities:** Scheduled pulls from the registrar API | Vendor CSVs ingested alongside | Merged records checked for security gaps and renewals | Each user sees only what their role allows
+- **Stack:** Google Cloud web app (The single place to view domains); Firestore or Sheets (Stores the merged records); Registrar API (Supplies DNS records on a schedule); Google sign-in with role matrix (Controls who sees what)
+- **Business Impact:** Fewer lapsed domains | Faster spotting of weak email security records
+- **Engineering Highlights:** Unifies sources that have no clean integration | Uses role-based access instead of a BI tool, so sensitive data stays controlled | Supports external collaborators safely
+- **Skills:** API integration, Access control, Data consolidation, Vendor-friendly design
+
+### 7. Investor Complaint Automation (Designed)
+- **URL:** https://shikharsingh87.github.io/projects/complaints/
+- **Category:** Data and operations platforms
+- **Tags:** Pipelines, Dashboards
+- **Outcome:** Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.
+- **Problem:** Complaints were tracked in Excel, forwarded by email to a servicing partner, and monitored by hand for due dates, with real regulatory consequences for a miss.
+- **Solution:** A deadline-aware workflow with a team dashboard and scoped access for the servicing partner. This entry is kept deliberately high level.
+- **Capabilities:** Complaints are picked up automatically by an authenticated job | A team dashboard shows each due date | The servicing partner replies as an external user | The full conversation trail is kept across rounds
+- **Stack:** Cloud Run (Runs the dashboard and workflow); Cloud Run Jobs with Playwright (Drives the authenticated browser job); Firestore (Tracks complaints and the conversation trail); Secret Manager (Holds credentials); Google single sign-on (Signs staff and partner in)
+- **Business Impact:** No missed deadlines | No shared portal logins
+- **Engineering Highlights:** Credentials sit in a secrets manager | OTP handling is built around real constraints | External users get scoped access without ever touching the regulator portal
+- **Skills:** Browser automation, Secrets management, Secure external access, Compliance-aware design
+
+### 8. BENPOS File Ingestion Pipeline (Live)
+- **URL:** https://shikharsingh87.github.io/projects/benpos/
+- **Category:** Data and operations platforms
+- **Tags:** Pipelines, Email-triggered
+- **Outcome:** Very large registry files arrive in Drive on their own, without anyone downloading and re-uploading them.
+- **Problem:** Every day, someone had to download very large registry files and upload them to the right Drive folder by hand, with a risk of a missed or wrong file.
+- **Solution:** A three-tier pipeline where Apps Script spots the notification and Cloud Run streams the file straight into Drive.
+- **Capabilities:** Notification emails are spotted automatically | The file link is extracted and sent to Cloud Run | Large files stream from source to Drive without a local download | Files land in the right folder
+- **Stack:** Gmail (Receives the notification); Google Apps Script (Spots the email and calls the service); Cloud Run (Streams the large file into Drive); Google Drive (Where the team picks the file up)
+- **Business Impact:** Removes a daily manual chore | Removes the risk of a missed or wrong file
+- **Engineering Highlights:** A three-tier design: Apps Script handles light triggering, Cloud Run handles the heavy transfer that Apps Script cannot | The right tool for each job
+- **Skills:** Serverless design, Large-file streaming, Cross-service orchestration
+
+### 9. Site Integrity and SEO Monitoring Bot (Designed)
+- **URL:** https://shikharsingh87.github.io/projects/siteint/
+- **Category:** Builder tools
+- **Tags:** Monitoring, Gemini-powered
+- **Outcome:** Catches silent breakages on a production financial website before customers do.
+- **Problem:** A change to one category page once broke the post-login journey and went unnoticed until a manual check.
+- **Solution:** A two-tier monitoring bot that checks the site on a schedule, detects change, and asks Gemini for a likely cause when something fails.
+- **Capabilities:** An hourly light tier and a daily heavy tier | Page fingerprints detect deployments, so the bot doubles as a change log | A human-assisted OTP relay for login-stage tests | Gemini returns a fixed-format report on failures
+- **Stack:** React on Firebase Hosting (The health dashboard); Firebase Authentication (Controls dashboard access); Firestore with TTL expiry (Stores check results); Vertex AI Gemini (Reasons about likely causes of failures); GA4 and Search Console data (Adds traffic and search context)
+- **Business Impact:** Fewer revenue-losing outages | Faster fixes
+- **Engineering Highlights:** Tiered check frequency balances cost and coverage | Fingerprinting detects change without relying on deploy signals | The human-in-the-loop step respects real security limits | The AI is constrained to a strict output contract
+- **Skills:** Synthetic monitoring, Observability, AI-assisted root-cause analysis, Safe automation limits
+
+### 10. Automated App Build Testing Platform (Designed)
+- **URL:** https://shikharsingh87.github.io/projects/buildtest/
+- **Category:** Builder tools
+- **Tags:** Pipelines, Monitoring
+- **Outcome:** Paste a build link, pick what to test, and get a report, without needing access to every partner platform.
+- **Problem:** Testing a pre-release build meant depending on access to every partner platform and on teammates' credentials.
+- **Solution:** A platform where a tester pastes a build link, chooses a scope and gets a report from automated runs on real devices.
+- **Capabilities:** A pasted pre-release build link is all a tester needs | Choose a full sanity run or specific sections | Partner hand-off journeys are exercised on real devices | Analytics events are verified and a report is produced
+- **Stack:** Firebase App Distribution (Source of the pre-release build); Firebase Test Lab (Runs tests on real devices); Cloud Run (Orchestrates runs and reports); Analytics event checks (Confirms tracking fires correctly)
+- **Business Impact:** Faster, more consistent releases
+- **Engineering Highlights:** Starts with Android plus human-in-the-loop and defers iOS on purpose | Pulls what it needs from the build artifact itself, rather than depending on teammates' credentials
+- **Skills:** Mobile QA automation, Test orchestration, Scoping discipline
+
+### 11. Log Finder Dashboard (Built)
+- **URL:** https://shikharsingh87.github.io/projects/logfinder/
+- **Category:** Builder tools
+- **Tags:** Dashboards, Gemini-powered
+- **Outcome:** Teammates search production logs in plain English, without needing their own logging-tool accounts.
+- **Problem:** Answers about production behaviour sat in a logging tool, and every teammate who needed them required their own licensed account.
+- **Solution:** A lean web app where teammates sign in with their company Google ID and search logs by question, with no log data stored in the app.
+- **Capabilities:** Sign-in with the company Google ID | Choose UAT or production | Search in natural language or with filter-style syntax | Admins can see who searched what
+- **Stack:** Cloud Run (Hosts the web app); Google sign-in with a Google Group (Controls who can search); Logging platform API and MCP (Runs the searches); No data store (Nothing is kept in the app)
+- **Business Impact:** Engineers and analysts get answers in seconds | No licence sprawl
+- **Engineering Highlights:** Lean by design, with zero data storage | Group-based access control | Two search modes serve both beginners and power users
+- **Skills:** Natural-language querying, Access control, API integration
+
+### 12. Rich Push Banner Automation (Built)
+- **URL:** https://shikharsingh87.github.io/projects/banner/
+- **Category:** Builder tools
+- **Tags:** Pipelines, Gemini-powered
+- **Outcome:** A marketing request form becomes a ready push-notification banner with almost no design effort.
+- **Problem:** Every push-notification campaign needed a designer's time to produce a banner, which stretched campaigns out by days.
+- **Solution:** A pipeline that turns a marketer's form submission into a generated banner and hands it to a design tool for the final polish.
+- **Capabilities:** A Google Form is the only input a marketer fills | Gemini image generation creates the banner | Each job is tracked in Firestore | A design-tool plugin pulls new items in for a final polish
+- **Stack:** Google Forms (No-code intake for the request); Apps Script (Picks up submissions and drives the flow); Gemini image generation (Creates the banner); Firestore (Tracks each job and acts as the shared queue); Figma plugin (Watches for new items and pulls them in)
+- **Business Impact:** Campaign banners in minutes instead of days
+- **Engineering Highlights:** Ties no-code intake, generative AI and a design tool together | A database acts as the shared queue
+- **Skills:** Generative image workflows, Event-driven design, Plugin integration
+
+_Details generalised to protect confidential company data._

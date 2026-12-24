@@ -1,0 +1,4 @@
+# One word or phrase per line (case-insensitive). The build fails if any appears in the content.
+# Add real vendor names, partner names, internal system names and employee names here.
+# Example:
+# acme vendor

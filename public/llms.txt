@@ -1,0 +1,38 @@
+# Shikhar Singh — AI & Automation Portfolio
+
+> I turn manual business processes into AI-assisted automations, built on Google Cloud.
+
+- **Name:** Shikhar Singh
+- **Role:** Website manager and digital automation engineer, JioFinance
+- **Canonical URL:** https://shikharsingh87.github.io/
+- **LinkedIn:** https://www.linkedin.com/in/shikharsingh87/
+- **GitHub:** https://github.com/shikharsingh87
+- **Core Stack:** Gemini 2.5 Flash, Vertex AI, Cloud Run, Apps Script, Firestore, Document AI, Gemini Vision, Google Chat, Firebase, Playwright, Secret Manager, Sheets API
+
+## About
+I manage the website and app for JioFinance and build the automations around them: email-triggered workflows, chat bots, dashboards and monitoring, mostly on Google Cloud with Gemini as the reasoning layer. Every project keeps a human in the loop and an audit trail behind it.
+
+## Engineering Principles
+- **01. Email or chat as the front door:** People start work where they already are, in an inbox or a chat space, not in a new tool.
+- **02. Gemini as the reasoning layer:** The model reads, extracts and plans. Deterministic code does the exact work.
+- **03. Humans approve before anything is final:** Maker-checker loops keep a person accountable for every decision.
+- **04. Everything is audit-logged:** Every step lands in a log, so any number or action can be traced back to its source.
+
+## Projects (12)
+- [BRN Generation Service](https://shikharsingh87.github.io/projects/brn/) (Live · Veere automations): Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.
+- [Veere InvoiceReader](https://shikharsingh87.github.io/projects/invoice/) (Designed · Veere automations): Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
+- [Spreadsheet AI Bot](https://shikharsingh87.github.io/projects/sheetbot/) (Live · Veere automations): Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
+- [Digital Business Card System](https://shikharsingh87.github.io/projects/bizcard/) (Live · Veere automations): An email request becomes a live personal card page, reachable by tapping an NFC sticker.
+- [Payment Command Center](https://shikharsingh87.github.io/projects/paycc/) (Live · Data and operations platforms): One dashboard that shows where every purchase request, order, bill and payment stands, and who is holding it up.
+- [Domain Monitoring Platform](https://shikharsingh87.github.io/projects/domains/) (Designed · Data and operations platforms): One view of DNS records, security posture and renewals across roughly sixteen hundred domains.
+- [Investor Complaint Automation](https://shikharsingh87.github.io/projects/complaints/) (Designed · Data and operations platforms): Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.
+- [BENPOS File Ingestion Pipeline](https://shikharsingh87.github.io/projects/benpos/) (Live · Data and operations platforms): Very large registry files arrive in Drive on their own, without anyone downloading and re-uploading them.
+- [Site Integrity and SEO Monitoring Bot](https://shikharsingh87.github.io/projects/siteint/) (Designed · Builder tools): Catches silent breakages on a production financial website before customers do.
+- [Automated App Build Testing Platform](https://shikharsingh87.github.io/projects/buildtest/) (Designed · Builder tools): Paste a build link, pick what to test, and get a report, without needing access to every partner platform.
+- [Log Finder Dashboard](https://shikharsingh87.github.io/projects/logfinder/) (Built · Builder tools): Teammates search production logs in plain English, without needing their own logging-tool accounts.
+- [Rich Push Banner Automation](https://shikharsingh87.github.io/projects/banner/) (Built · Builder tools): A marketing request form becomes a ready push-notification banner with almost no design effort.
+
+## Full Case Study Digest
+- [llms-full.txt](https://shikharsingh87.github.io/llms-full.txt)
+
+_Details generalised to protect confidential company data._
