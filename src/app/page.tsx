@@ -1,21 +1,22 @@
-import { CardGlow } from '@/components/CardGlow';
-import { ArrowRight, Icon } from '@/components/Icon';
+import { CopyEmailButton } from '@/components/CopyEmailButton';
+import { DossierCard } from '@/components/DossierCard';
+import { ImpactStrip } from '@/components/ImpactStrip';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteNav } from '@/components/SiteNav';
 import { TrackedAnchor } from '@/components/TrackedLink';
 import { WorkGrid } from '@/components/WorkGrid';
 import { projects } from '@/data/projects';
-import { PRINCIPLES, SITE, TICKER } from '@/lib/site';
-
-const BTN =
-  'inline-flex min-h-[52px] items-center gap-2.5 rounded-full px-[30px] text-[16.5px] font-semibold transition-transform hover:-translate-y-0.5';
+import {
+  BUILD_STEPS,
+  CERTIFICATIONS,
+  EXPERIENCE,
+  PRESS_LINKS,
+  SITE,
+  TICKER,
+  TOOLKIT,
+} from '@/lib/site';
 
 export default function Home() {
-  const live = projects.filter((p) => p.status === 'Live').length;
-  const builtOrDesigned = projects.length - live;
-  const hasEmail = !SITE.email.startsWith('[YOUR');
-  const hasLinkedIn = !SITE.linkedin.startsWith('[YOUR');
-
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -24,15 +25,36 @@ export default function Home() {
         '@id': `${SITE.url}/#person`,
         name: SITE.fullName,
         jobTitle: SITE.role,
+        email: `mailto:${SITE.email}`,
         url: `${SITE.url}/`,
         sameAs: [SITE.linkedin, SITE.github],
-        knowsAbout: TICKER,
-        ...(hasEmail ? { email: `mailto:${SITE.email}` } : {}),
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Jio Financial Services',
+          url: 'https://www.jiofinance.in',
+        },
+        hasOccupation: EXPERIENCE.map((exp) => ({
+          '@type': 'Role',
+          roleName: exp.role,
+          startDate: exp.period.split('–')[0].trim(),
+        })),
+        hasCredential: CERTIFICATIONS.map((cert) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: cert,
+        })),
+        knowsAbout: [
+          ...TICKER,
+          'Digital Automation',
+          'Applied AI',
+          'GA4',
+          'Google Tag Manager',
+          'Clickstream Analytics',
+        ],
       },
       {
         '@type': 'WebSite',
         '@id': `${SITE.url}/#website`,
-        name: `${SITE.fullName} — AI & Automation Portfolio`,
+        name: `${SITE.fullName} — Portfolio 2026`,
         url: `${SITE.url}/`,
         description: SITE.description,
         publisher: { '@id': `${SITE.url}/#person` },
@@ -45,7 +67,7 @@ export default function Home() {
       },
       {
         '@type': 'ItemList',
-        name: 'AI and Automation Projects',
+        name: 'Shipped Systems & Case Studies',
         numberOfItems: projects.length,
         itemListElement: projects.map((p, idx) => ({
           '@type': 'ListItem',
@@ -63,160 +85,234 @@ export default function Home() {
       <div className="prog" aria-hidden="true" />
       <SiteNav variant="home" />
 
-      <section id="top" className="relative -mt-[68px] overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_80%)]"
+      <main className="pb-12 pt-24 sm:pt-28">
+        {/* HERO SECTION */}
+        <section
+          id="home"
+          className="relative mx-auto flex min-h-[calc(100vh-7rem)] max-w-6xl flex-col justify-between overflow-x-clip px-5 pb-10 pt-6 sm:px-8"
         >
-          <div className="hero-grid absolute inset-0 opacity-60" />
-          <div className="blob -left-[120px] top-10 h-[520px] w-[520px] bg-accent" style={{ opacity: 'var(--blobA)' }} />
-          <div
-            className="blob -right-20 top-[160px] h-[480px] w-[480px] bg-accent2"
-            style={{ opacity: 'var(--blobB)', animationDelay: '-6s' }}
-          />
-        </div>
-
-        <div className="relative mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pb-[76px] pt-[164px]">
-          <div className="hero-rise glass-edge inline-flex items-center gap-2.5 self-start rounded-full border border-line bg-glass px-4 py-2 text-[13.5px] font-medium text-muted backdrop-blur-xl">
-            <span className="dot h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            {SITE.role}
-          </div>
-
-          <h1 className="hero-rise hero-d1 m-0 max-w-[1040px] text-balance text-[clamp(40px,6.8vw,86px)] font-bold leading-[1.02] tracking-[-0.045em]">
-            I turn manual business processes into{' '}
-            <span className="shine">AI-assisted automations</span>, built on Google Cloud.
-          </h1>
-
-          <p className="hero-rise hero-d2 m-0 max-w-[660px] text-[clamp(17px,1.9vw,20px)] leading-[1.6] text-muted">
-            {SITE.description}
-          </p>
-
-          <div className="hero-rise hero-d2 flex flex-wrap gap-3">
-            <TrackedAnchor
-              href="#work"
-              event={{ event: 'cta_click', target: 'explore_projects', location: 'hero' }}
-              className={`${BTN} bg-accent text-onAccent shadow-soft`}
-            >
-              Explore projects
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </TrackedAnchor>
-            <TrackedAnchor
-              href={hasEmail ? `mailto:${SITE.email}` : '#contact'}
-              event={{ event: 'cta_click', target: 'contact_hero', location: 'hero' }}
-              className={`${BTN} glass-edge border border-line bg-glass backdrop-blur-xl hover:border-accent`}
-            >
-              Get in touch
-            </TrackedAnchor>
-          </div>
-
-          <dl className="hero-rise hero-d3 m-0 mt-10 grid gap-4 md:grid-cols-3">
-            <div className="glass-edge rounded-[24px] border border-line bg-glass p-6 backdrop-blur-xl">
-              <dd className="m-0 text-[52px] font-bold leading-none tracking-[-0.04em]">{projects.length}</dd>
-              <dt className="mt-2.5 text-[14.5px] text-muted">Case studies documented</dt>
-            </div>
-            <div className="glass-edge rounded-[24px] border border-line bg-glass p-6 backdrop-blur-xl">
-              <dd className="m-0 text-[52px] font-bold leading-none tracking-[-0.04em] text-accent">{live}</dd>
-              <dt className="mt-2.5 text-[14.5px] text-muted">
-                Live in production <span className="opacity-70">· {builtOrDesigned} built / designed</span>
-              </dt>
-            </div>
-            <div className="glass-edge rounded-[24px] border border-line bg-glass p-6 backdrop-blur-xl">
-              <dd className="m-0 pt-1 text-[24px] font-bold leading-[1.2] tracking-[-0.02em]">
-                Google Cloud <span className="text-accent">+</span> Gemini
-              </dd>
-              <dt className="mt-3 text-[14.5px] text-muted">Primary architecture stack</dt>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <div aria-hidden="true" className="overflow-hidden border-y border-line py-[22px] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <div className="mq">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span key={i} className="whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em] text-muted">
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section id="how" className="mx-auto max-w-[1120px] px-6 pb-10 pt-[112px]">
-        <div className="rv mb-12 flex flex-col gap-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Approach</span>
-          <h2 className="m-0 text-[clamp(32px,4.6vw,52px)] leading-[1.05] tracking-[-0.04em]">How I build.</h2>
-          <p className="m-0 max-w-[620px] text-[19px] leading-normal text-muted">
-            Four principles tie every automation and platform together.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-6">
-          {PRINCIPLES.map((p) => (
-            <div
-              key={p.n}
-              className={`tile rv flex min-h-[256px] flex-col justify-between gap-8 rounded-[32px] border border-line bg-glass p-8 ${p.span}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-chip text-accent">
-                  <Icon name={p.icon} size={24} stroke={1.8} />
+          <div className="mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 py-4 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-5 lg:col-span-6">
+              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
+                Shikhar Singh <span className="font-normal text-zinc-500">—</span>
+                <br />
+                Turning complex fintech ops into{' '}
+                <span className="bg-gradient-to-r from-amberAccent via-amberWarm to-orange-400 bg-clip-text text-transparent">
+                  shipped AI &amp; web systems.
                 </span>
-                <span className="font-mono text-[13px] font-semibold text-muted">{p.n}</span>
+              </h1>
+              <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">{SITE.subtitle}</p>
+            </div>
+
+            <div className="dossier-stage flex justify-center pt-8 lg:col-span-6 lg:justify-end lg:pt-2">
+              <DossierCard />
+            </div>
+          </div>
+
+          <ImpactStrip />
+        </section>
+
+        {/* 1. THE PLATFORM IN THE PRESS */}
+        <section id="press" className="mx-auto max-w-6xl px-5 py-4 sm:px-8">
+          <div className="glass-surface rounded-2xl border border-white/10 px-4 py-3 sm:px-5">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
+              <div className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-amberAccent lg:border-r lg:border-white/10 lg:pr-5">
+                The Platform in the Press
               </div>
-              <div>
-                <h3 className="m-0 mb-2.5 text-[25px] leading-[1.15] tracking-[-0.03em]">{p.title}</h3>
-                <p className="m-0 max-w-[440px] text-[16px] leading-[1.6] text-muted">{p.body}</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-1 lg:items-center lg:gap-0 lg:divide-x lg:divide-white/10">
+                {PRESS_LINKS.map((item, idx) => (
+                  <TrackedAnchor
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    event={{ event: 'press_link_click', label: item.label, destination: item.href }}
+                    className={`group flex min-w-0 items-center justify-between gap-2 text-xs text-zinc-300 transition-colors hover:text-amberAccent lg:flex-1 ${
+                      idx === PRESS_LINKS.length - 1 ? 'lg:pl-5' : 'lg:px-5'
+                    }`}
+                  >
+                    <span className="truncate">
+                      <span className="mr-1.5 font-mono text-[10px] text-zinc-500">{item.tag}</span>
+                      {item.label}
+                    </span>
+                    <span className="shrink-0 font-mono text-[11px] text-zinc-500 group-hover:text-amberAccent">
+                      {item.action} ↗
+                    </span>
+                  </TrackedAnchor>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <section id="work" className="mx-auto max-w-[1120px] px-6 pb-6 pt-[104px]">
-        <div className="rv mb-8 flex flex-col gap-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Selected Work</span>
-          <h2 className="m-0 text-[clamp(32px,4.6vw,52px)] leading-[1.05] tracking-[-0.04em]">The work.</h2>
-          <p className="m-0 max-w-[620px] text-[19px] leading-normal text-muted">
-            Twelve projects, from live automations to designed platforms.
-          </p>
-        </div>
-        <WorkGrid projects={projects} />
-      </section>
-
-      <footer id="contact" className="mx-auto max-w-[1120px] px-6 pb-10 pt-[112px]">
-        <div className="glass-edge rv relative overflow-hidden rounded-[40px] border border-line bg-glass p-[clamp(32px,6vw,72px)]">
-          <div aria-hidden="true" className="blob -right-[120px] -top-40 h-[420px] w-[420px] bg-accent" style={{ opacity: 'var(--blobA)' }} />
-          <div className="relative">
-            <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent">Contact</span>
-            <h2 className="m-0 mb-5 max-w-[760px] text-balance text-[clamp(32px,5vw,60px)] leading-[1.05] tracking-[-0.04em]">
-              Have a manual process worth removing?
+        {/* 2. SELECTED WORK (ALL 12 PROJECTS + LEVEL-2 CASE STUDY PAGES) */}
+        <section id="work" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+          <div className="mb-8">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+              01 · Selected Work
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Shipped Systems &amp; Case Studies
             </h2>
-            <p className="m-0 mb-8 max-w-[620px] text-lg leading-[1.65] text-muted">{SITE.about}</p>
-            <div className="flex flex-wrap gap-3">
+          </div>
+          <WorkGrid projects={projects} />
+        </section>
+
+        {/* 3. CERTIFICATIONS & CREDENTIALS */}
+        <section id="certifications" className="border-y border-white/[0.06] bg-white/[0.01] py-10">
+          <div className="mx-auto mb-5 max-w-6xl px-5 sm:px-8">
+            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">Credentials</p>
+            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Certifications &amp; Credentials
+            </h2>
+          </div>
+
+          <div className="marquee-wrapper marquee-mask w-full overflow-hidden">
+            <div className="marquee-track gap-4 px-4">
+              {[...CERTIFICATIONS, ...CERTIFICATIONS].map((cert, i) => (
+                <div
+                  key={`${cert}-${i}`}
+                  className="glass-surface flex shrink-0 items-center gap-3 rounded-xl px-4 py-2.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-amberAccent" />
+                  <span className="whitespace-nowrap text-xs font-medium text-zinc-200">{cert}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. WHAT I HAVE DELIVERED */}
+        <section id="experience" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+          <div className="mb-8">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+              02 · What I Have Delivered
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Organizations &amp; Impact
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {EXPERIENCE.map((exp) => (
+              <div key={exp.company} className="glass-surface rounded-2xl border border-white/10 p-6">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-amberAccent">
+                    {exp.period}
+                  </span>
+                  <span className="stack-pill rounded-full px-2 py-0.5 font-mono text-[10px]">{exp.city}</span>
+                </div>
+                <h3 className="text-base font-semibold text-white sm:text-lg">{exp.company}</h3>
+                <p className="mt-0.5 text-xs text-zinc-400">{exp.role}</p>
+                <ul className="mt-4 list-none space-y-2.5 p-0 text-xs leading-relaxed text-zinc-300">
+                  {exp.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2">
+                      <span className="mt-0.5 text-amberAccent">▸</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. HOW I BUILD + ABOUT */}
+        <section id="about" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+                03 · How I Build
+              </p>
+              <h2 className="mb-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Calm systems, measurable outcomes.
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {BUILD_STEPS.map((s) => (
+                  <div key={s.step} className="glass-surface rounded-2xl p-5">
+                    <div className="mb-2 font-mono text-[11px] text-amberAccent">{s.step}</div>
+                    <p className="text-xs leading-relaxed text-zinc-300">{s.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center lg:col-span-5">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+                04 · About
+              </p>
+              <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">{SITE.aboutPrimary}</p>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{SITE.aboutSecondary}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. 3-COLUMN TOOLKIT STRIP */}
+        <section id="toolkit" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
+          <div className="mb-8">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+              05 · Toolkit
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Stack &amp; Systems</h2>
+          </div>
+
+          <div className="glass-surface grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {TOOLKIT.map((col) => (
+              <div key={col.title} className="p-6 sm:p-7">
+                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-amberAccent">{col.title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {col.items.map((item) => (
+                    <span key={item} className="stack-pill rounded-full px-2.5 py-1 font-mono text-[11px]">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. FOOTER */}
+        <footer id="contact" className="mx-auto mt-6 max-w-6xl border-t border-white/10 px-5 pb-8 pt-12 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <div className="text-lg font-semibold text-white">{SITE.fullName}</div>
+              <p className="mt-1 text-xs text-zinc-400">
+                {SITE.location} · Open to Dubai &amp; senior leadership roles.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <CopyEmailButton
+                location="footer"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2 text-xs font-semibold text-obsidian transition-opacity hover:opacity-95"
+              />
               <TrackedAnchor
-                href={hasEmail ? `mailto:${SITE.email}` : '#contact'}
-                event={{ event: 'cta_click', target: 'email', location: 'footer' }}
-                aria-disabled={!hasEmail}
-                className={`${BTN} bg-accent text-onAccent ${!hasEmail ? 'opacity-90' : ''}`}
+                href={SITE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                event={{ event: 'cta_click', target: 'linkedin', location: 'footer', destination: SITE.linkedin }}
+                className="glass-surface rounded-xl px-4 py-2 text-xs text-zinc-200 transition-colors hover:text-amberAccent"
               >
-                {hasEmail ? 'Email me' : 'Email (add in site.ts)'} <ArrowRight />
+                LinkedIn ↗
               </TrackedAnchor>
               <TrackedAnchor
-                href={hasLinkedIn ? SITE.linkedin : '#contact'}
-                event={{ event: 'cta_click', target: 'linkedin', location: 'footer' }}
-                target={hasLinkedIn ? '_blank' : undefined}
-                rel={hasLinkedIn ? 'noreferrer' : undefined}
-                aria-disabled={!hasLinkedIn}
-                className={`${BTN} border border-line bg-chip hover:border-accent`}
+                href={SITE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                event={{ event: 'cta_click', target: 'github', location: 'footer', destination: SITE.github }}
+                className="glass-surface rounded-xl px-4 py-2 text-xs text-zinc-200 transition-colors hover:text-amberAccent"
               >
-                {hasLinkedIn ? 'LinkedIn' : 'LinkedIn (add in site.ts)'}
+                GitHub ↗
               </TrackedAnchor>
             </div>
           </div>
-        </div>
-        <p className="mb-0 mt-8 text-center text-[13.5px] text-muted">{SITE.confidentiality}</p>
-      </footer>
 
-      <CardGlow />
+          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-6 font-mono text-[11px] text-zinc-500 sm:flex-row">
+            <span>© 2026 {SITE.fullName} · shikharsingh87.github.io</span>
+            <span>{SITE.confidentiality}</span>
+          </div>
+        </footer>
+      </main>
     </>
   );
 }

@@ -2,11 +2,27 @@ export type SitePlatform = 'github_pages' | 'mooo_firebase' | 'firebase_web_app'
 
 export type AnalyticsEvent =
   | { event: 'nav_click'; label: string; destination: string; menu: 'desktop' | 'mobile' | 'project_back' }
-  | { event: 'cta_click'; target: 'explore_projects' | 'contact_hero' | 'email' | 'linkedin'; location: string }
+  | {
+      event: 'cta_click';
+      target:
+        | 'explore_selected_work'
+        | 'jump_to_case_studies'
+        | 'scroll_to_impact'
+        | 'linkedin'
+        | 'github'
+        | 'email';
+      location: string;
+      destination?: string;
+    }
+  | { event: 'copy_email_click'; location: 'header' | 'footer' }
+  | { event: 'press_link_click'; label: string; destination: string }
   | { event: 'project_card_click'; slug: string; title: string; section: string; status: string; position: number }
   | { event: 'filter_select'; tag: string; result_count: number }
   | { event: 'project_search'; query_length: number; result_count: number }
-  | { event: 'project_nav_click'; direction: 'prev' | 'next'; from_slug: string; to_slug: string }
+  | { event: 'project_nav_click'; direction: 'prev' | 'next' | 'back'; from_slug: string; to_slug: string }
+  | { event: 'scroll_depth'; percent: 25 | 50 | 75 | 90 | 100; page_path: string }
+  | { event: 'section_view'; section_id: string; page_path: string }
+  | { event: 'dossier_interact'; action: 'hover' | 'cta' }
   | { event: 'theme_toggle'; theme: 'dark' | 'light' };
 
 declare global {
@@ -32,9 +48,15 @@ export function getSiteContext(): { site_platform: SitePlatform; site_host: stri
 /** Push a structured event to GTM's dataLayer with platform/host context (no PII). */
 export function pushEvent(payload: AnalyticsEvent) {
   if (typeof window === 'undefined') return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
+  const enriched = {
     ...getSiteContext(),
     ...payload,
-  });
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(enriched);
+
+  if (window.location.search.includes('debug_gtm=1')) {
+    // Helps verify every click/scroll event live in DevTools without PII.
+    console.info('[GTM dataLayer]', enriched);
+  }
 }

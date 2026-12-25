@@ -21,9 +21,12 @@ try {
 
 // Public profile links explicitly approved for src/lib/site.ts
 const ALLOWED = new Set([
+  'shikharsingh87@gmail.com',
   'https://www.linkedin.com/in/shikharsingh87/',
   'https://shikharsingh87.github.io',
   'https://github.com/shikharsingh87',
+  'https://www.jiofinance.in',
+  'https://www.jfs.in',
 ]);
 
 let bad = 0;

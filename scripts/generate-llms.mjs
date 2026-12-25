@@ -15,25 +15,35 @@ function loadTsModule(relPath) {
   return mod.exports;
 }
 
-const { SITE, PRINCIPLES, TICKER } = loadTsModule('src/lib/site.ts');
+const { SITE, PRINCIPLES, TICKER, EXPERIENCE, CERTIFICATIONS, TOOLKIT } = loadTsModule('src/lib/site.ts');
 const { projects } = loadTsModule('src/data/projects.ts');
 
 const baseUrl = SITE.url.replace(/\/$/, '');
 
 const llmsLines = [
-  `# ${SITE.fullName} — AI & Automation Portfolio`,
+  `# ${SITE.fullName} — Portfolio 2026`,
   '',
   `> ${SITE.headline}`,
   '',
   `- **Name:** ${SITE.fullName}`,
   `- **Role:** ${SITE.role}`,
   `- **Canonical URL:** ${baseUrl}/`,
+  `- **Email:** ${SITE.email}`,
   `- **LinkedIn:** ${SITE.linkedin}`,
   `- **GitHub:** ${SITE.github}`,
   `- **Core Stack:** ${TICKER.join(', ')}`,
   '',
   '## About',
-  SITE.about,
+  `${SITE.aboutPrimary} ${SITE.aboutSecondary}`,
+  '',
+  '## Experience',
+  ...EXPERIENCE.map((e) => `- **${e.company}** (${e.period}, ${e.city}) — ${e.role}: ${e.bullets.join(' ')}`),
+  '',
+  '## Certifications',
+  ...CERTIFICATIONS.map((c) => `- ${c}`),
+  '',
+  '## Toolkit',
+  ...TOOLKIT.map((t) => `- **${t.title}:** ${t.items.join(', ')}`),
   '',
   '## Engineering Principles',
   ...PRINCIPLES.map((p) => `- **${p.n}. ${p.title}:** ${p.body}`),

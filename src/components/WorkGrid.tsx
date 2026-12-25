@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import type { Project, Tag } from '@/data/types';
 import { pushEvent } from '@/lib/analytics';
-import { FILTERS, SECTIONS } from '@/lib/site';
-import { ArrowRight } from './Icon';
+import { FILTERS } from '@/lib/site';
+import { CaseArtwork } from './CaseArtwork';
 import { StatusBadge } from './StatusBadge';
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
@@ -19,14 +19,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       const okTag = filter === 'All' || p.tags.includes(filter);
       if (!okTag) return false;
       if (!trimmed) return true;
-      const haystack = [
-        p.title,
-        p.outcome,
-        p.section,
-        p.status,
-        ...p.stackChips,
-        ...p.tags,
-      ]
+      const haystack = [p.title, p.outcome, p.section, p.status, ...p.stackChips, ...p.tags]
         .join(' ')
         .toLowerCase();
       return haystack.includes(trimmed);
@@ -41,12 +34,6 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
     return map;
   }, [projects]);
 
-  const number = (p: Project) => String(projects.indexOf(p) + 1).padStart(2, '0');
-  const sections = SECTIONS.map((title) => ({
-    title,
-    items: matches.filter((p) => p.section === title),
-  })).filter((s) => s.items.length > 0);
-
   const isFiltered = filter !== 'All' || trimmed.length > 0;
 
   useEffect(() => {
@@ -59,11 +46,12 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div className="sticky top-[84px] z-10 mb-2 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      {/* Filter Pills + Search Bar */}
+      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div
           role="group"
           aria-label="Filter projects"
-          className="no-scrollbar glass-edge flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-nav p-[5px] backdrop-blur-[22px] backdrop-saturate-150"
+          className="glass-surface no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-white/10 p-1"
         >
           {FILTERS.map((f) => {
             const on = f === filter;
@@ -75,35 +63,32 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                 aria-pressed={on}
                 onClick={() => {
                   setFilter(f);
-                  const nextCount = f === 'All' ? projects.length : projects.filter((p) => p.tags.includes(f)).length;
-                  pushEvent({ event: 'filter_select', tag: f, result_count: nextCount });
+                  pushEvent({ event: 'filter_select', tag: f, result_count: count });
                 }}
-                className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-[16px] text-[14px] font-semibold transition-all ${
+                className={`inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-all ${
                   on
-                    ? 'bg-ink text-bg shadow-sm'
-                    : 'bg-transparent text-muted hover:bg-chip hover:text-ink'
+                    ? 'bg-gradient-to-r from-amberAccent to-amberDeep font-semibold text-obsidian'
+                    : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
                 <span>{f}</span>
-                <span className={`text-[11.5px] font-medium ${on ? 'opacity-75' : 'opacity-60'}`}>
-                  {count}
-                </span>
+                <span className={`font-mono text-[10px] ${on ? 'opacity-80' : 'opacity-60'}`}>{count}</span>
               </button>
             );
           })}
         </div>
 
-        <label className="glass-edge relative flex w-full items-center rounded-full border border-line bg-nav px-4 backdrop-blur-[22px] backdrop-saturate-150 md:w-[260px]">
+        <label className="glass-surface relative flex w-full items-center rounded-full border border-white/10 px-3.5 md:w-[250px]">
           <svg
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="flex-none text-muted"
+            className="flex-none text-zinc-400"
             aria-hidden="true"
           >
             <circle cx="11" cy="11" r="7" />
@@ -113,18 +98,18 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects or stack..."
-            aria-label="Search projects or stack"
-            className="min-h-[50px] w-full bg-transparent px-3 text-[14px] text-ink placeholder:text-muted focus:outline-none"
+            placeholder="Search 12 case studies..."
+            aria-label="Search 12 case studies"
+            className="min-h-[40px] w-full bg-transparent px-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="rounded-full p-1 text-muted hover:text-ink"
+              className="rounded-full p-1 text-zinc-400 hover:text-white"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
@@ -133,45 +118,44 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       </div>
 
       {isFiltered && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[14px] text-muted">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
           <span>
-            Showing <strong className="text-ink">{matches.length}</strong> of {projects.length}{' '}
-            {projects.length === 1 ? 'project' : 'projects'}
+            Showing <strong className="text-white">{matches.length}</strong> of {projects.length} projects
           </span>
           <button
             type="button"
-            onClick={() => { setFilter('All'); setQuery(''); }}
-            className="rounded-full border border-line bg-chip px-3.5 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-accent"
+            onClick={() => {
+              setFilter('All');
+              setQuery('');
+            }}
+            className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-amberAccent/50"
           >
             Reset filters
           </button>
         </div>
       )}
 
-      {sections.length === 0 && (
-        <div className="glass-edge mt-12 flex flex-col items-center gap-4 rounded-[28px] border border-line bg-glass px-6 py-16 text-center">
-          <p className="m-0 text-lg font-semibold">No projects match your current filter.</p>
-          <p className="m-0 text-sm text-muted">Try another tag or clear the search term.</p>
+      {matches.length === 0 ? (
+        <div className="glass-surface flex flex-col items-center gap-3 rounded-2xl border border-white/10 px-6 py-14 text-center">
+          <p className="m-0 text-sm font-semibold text-white">No projects match your current filter.</p>
+          <p className="m-0 text-xs text-zinc-400">Try another tag or clear your search term.</p>
           <button
             type="button"
-            onClick={() => { setFilter('All'); setQuery(''); }}
-            className="mt-2 inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 text-[14.5px] font-semibold text-onAccent"
+            onClick={() => {
+              setFilter('All');
+              setQuery('');
+            }}
+            className="mt-1 rounded-full bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2 text-xs font-semibold text-obsidian"
           >
-            Show all projects
+            Show all {projects.length} projects
           </button>
         </div>
-      )}
-
-      {sections.map((s) => (
-        <div key={s.title} className="pt-14">
-          <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-line pb-4">
-            <h3 className="rv m-0 text-[clamp(24px,3vw,34px)] tracking-[-0.035em]">{s.title}</h3>
-            <span className="text-[14px] font-medium text-muted">
-              {s.items.length} {s.items.length === 1 ? 'project' : 'projects'}
-            </span>
-          </div>
-          <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))]">
-            {s.items.map((p, i) => (
+      ) : (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {matches.map((p) => {
+            const globalIdx = projects.indexOf(p);
+            const num = String(globalIdx + 1).padStart(2, '0');
+            return (
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}/`}
@@ -182,42 +166,50 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                     title: p.title,
                     section: p.section,
                     status: p.status,
-                    position: projects.indexOf(p) + 1,
+                    position: globalIdx + 1,
                   })
                 }
-                className="card group flex min-h-[276px] flex-col gap-[18px] rounded-[28px] border border-line bg-glass p-7"
-                style={{ animationDelay: `${i * 55}ms` }}
+                className="case-card glass-surface group flex min-h-[225px] flex-col overflow-hidden rounded-2xl border border-white/10 transition-all hover:border-amberAccent/45 sm:flex-row"
               >
-                <div className="relative flex items-center justify-between">
-                  <span className="font-mono text-[12.5px] font-semibold tracking-[0.08em] text-muted">
-                    {number(p)}
-                  </span>
-                  <StatusBadge status={p.status} />
+                <div className="relative z-10 flex flex-col justify-between p-5 sm:w-[63%] sm:p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amberAccent">
+                        {num} · {p.section}
+                      </span>
+                      <StatusBadge status={p.status} />
+                    </div>
+                    <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-amberAccent sm:text-lg">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.outcome}</p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.stackChips.slice(0, 3).map((t) => (
+                        <span key={t} className="stack-pill rounded-full px-2 py-0.5 font-mono text-[10px]">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] text-amberAccent transition-transform group-hover:translate-x-0.5">
+                      Case Study →
+                    </span>
+                  </div>
                 </div>
-                <h4 className="relative m-0 text-[25px] font-bold leading-[1.16] tracking-[-0.03em] transition-colors group-hover:text-accent">
-                  {p.title}
-                </h4>
-                <p className="relative m-0 flex-1 text-[16px] leading-[1.6] text-muted">{p.outcome}</p>
-                <div className="relative flex items-end justify-between gap-4 pt-1">
-                  <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-                    {p.stackChips.map((t) => (
-                      <li key={t} className="rounded-full border border-line bg-chip px-[11px] py-[4px] text-[12px] font-medium">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <span
-                    className="go inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border border-line bg-chip"
-                    aria-hidden="true"
-                  >
-                    <ArrowRight />
-                  </span>
+
+                <div className="relative flex min-h-[140px] shrink-0 items-center justify-center overflow-hidden bg-[#090a0e] sm:min-h-full sm:w-[37%]">
+                  <div className="case-art h-full w-full">
+                    <CaseArtwork index={globalIdx} />
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-transparent via-transparent to-[#0d0e12]/90 sm:block" />
                 </div>
               </Link>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      ))}
+      )}
     </div>
   );
 }

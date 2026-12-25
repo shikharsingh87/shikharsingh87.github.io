@@ -4,98 +4,112 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { pushEvent } from '@/lib/analytics';
 import { SITE } from '@/lib/site';
-import { ThemeToggle } from './ThemeToggle';
+import { CopyEmailButton } from './CopyEmailButton';
 
 const HOME_LINKS = [
-  { href: '/#how', label: 'How I build' },
   { href: '/#work', label: 'Work' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#toolkit', label: 'Toolkit' },
+  { href: '/#about', label: 'About' },
 ];
 
-/** Floating glass pill. variant "home" shows section anchors (+ mobile drawer), "project" shows a back link. */
 export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="sticky top-[14px] z-30 px-4">
-      <header className="glass-edge mx-auto max-w-[1120px] rounded-[28px] border border-line bg-nav backdrop-blur-[22px] backdrop-saturate-150">
-        <div className="flex items-center justify-between gap-4 py-2 pl-6 pr-2.5">
-          <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-[-0.02em]" onClick={() => setOpen(false)}>
-            <span>
-              {SITE.name}
-              <span className="text-accent">.</span>
-            </span>
-          </Link>
+    <header className="fixed left-0 right-0 top-4 z-50 flex flex-col items-center px-4">
+      <nav
+        aria-label="Main"
+        className="glass-pill no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto rounded-full px-3 py-2 sm:gap-5 sm:px-4"
+      >
+        <Link
+          href="/#home"
+          onClick={() => {
+            setOpen(false);
+            pushEvent({ event: 'nav_click', label: 'Home', destination: '/#home', menu: 'desktop' });
+          }}
+          className="flex shrink-0 items-center gap-2 pl-1 pr-2"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
+          <span className="whitespace-nowrap text-xs font-semibold tracking-tight text-white sm:text-sm">
+            {SITE.fullName}
+          </span>
+        </Link>
 
-          <nav className="flex items-center gap-1.5" aria-label="Main">
-            {variant === 'home' ? (
-              <>
-                <div className="hidden items-center gap-1 md:flex">
-                  {HOME_LINKS.map((l) => (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      onClick={() => pushEvent({ event: 'nav_click', label: l.label, destination: l.href, menu: 'desktop' })}
-                      className="rounded-full px-4 py-2.5 text-[14.5px] font-medium text-muted transition-colors hover:bg-chip hover:text-ink"
-                    >
-                      {l.label}
-                    </Link>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setOpen((v) => !v)}
-                  aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-                  aria-expanded={open}
-                  aria-controls="mobile-nav"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-chip text-ink md:hidden"
+        {variant === 'home' ? (
+          <>
+            <div className="hidden items-center gap-4 text-xs text-zinc-400 md:flex">
+              {HOME_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() =>
+                    pushEvent({ event: 'nav_click', label: l.label, destination: l.href, menu: 'desktop' })
+                  }
+                  className="transition-colors hover:text-white"
                 >
-                  {open ? (
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    </svg>
-                  ) : (
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M4 7h16M4 12h16M4 17h16" />
-                    </svg>
-                  )}
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/#work"
-                onClick={() => pushEvent({ event: 'nav_click', label: 'All projects', destination: '/#work', menu: 'project_back' })}
-                className="rounded-full px-4 py-2.5 text-[14.5px] font-medium text-muted transition-colors hover:bg-chip hover:text-ink"
-              >
-                &larr; All projects
-              </Link>
-            )}
-            <ThemeToggle />
-          </nav>
-        </div>
-
-        {variant === 'home' && open && (
-          <nav
-            id="mobile-nav"
-            aria-label="Mobile"
-            className="flex flex-col gap-1 border-t border-line px-4 pb-4 pt-3 md:hidden"
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-zinc-200 md:hidden"
+            >
+              {open ? (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
+          </>
+        ) : (
+          <Link
+            href="/#work"
+            onClick={() =>
+              pushEvent({ event: 'nav_click', label: 'All projects', destination: '/#work', menu: 'project_back' })
+            }
+            className="whitespace-nowrap px-2 text-xs text-zinc-400 transition-colors hover:text-amberAccent"
           >
-            {HOME_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => {
-                  setOpen(false);
-                  pushEvent({ event: 'nav_click', label: l.label, destination: l.href, menu: 'mobile' });
-                }}
-                className="rounded-2xl px-4 py-3 text-[15.5px] font-medium text-muted transition-colors hover:bg-chip hover:text-ink"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+            &larr; Back to Portfolio
+          </Link>
         )}
-      </header>
-    </div>
+
+        <CopyEmailButton
+          location="header"
+          className="ml-auto inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-[11px] font-medium text-white transition-all hover:bg-amberAccent hover:text-obsidian md:ml-1"
+        />
+      </nav>
+
+      {variant === 'home' && open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="glass-surface mt-2 flex w-full max-w-xs flex-col gap-1 rounded-2xl border border-white/10 p-2 md:hidden"
+        >
+          {HOME_LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => {
+                setOpen(false);
+                pushEvent({ event: 'nav_click', label: l.label, destination: l.href, menu: 'mobile' });
+              }}
+              className="rounded-xl px-4 py-2.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-amberAccent"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

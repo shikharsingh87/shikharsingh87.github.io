@@ -1,11 +1,15 @@
 import type { Config } from 'tailwindcss';
 
-// Colours come from CSS variables in globals.css so the dark/light toggle is one attribute flip.
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
+        obsidian: '#08080A',
+        surface: '#0d0e12',
+        amberAccent: '#F59E0B',
+        amberWarm: '#FB923C',
+        amberDeep: '#EA580C',
         bg: 'var(--bg)',
         glass: 'var(--glass)',
         solid: 'var(--solid)',
@@ -19,7 +23,10 @@ const config: Config = {
         chip: 'var(--chip)',
       },
       boxShadow: { soft: 'var(--shadow)' },
-      fontFamily: { sans: ["'Inter Variable'", 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        sans: ["'Inter Variable'", 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
     },
   },
   plugins: [],

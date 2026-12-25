@@ -1,16 +1,35 @@
-# Shikhar Singh — AI & Automation Portfolio
+# Shikhar Singh — Portfolio 2026
 
-> I turn manual business processes into AI-assisted automations, built on Google Cloud.
+> Shikhar Singh — Turning complex fintech ops into shipped AI & web systems.
 
 - **Name:** Shikhar Singh
-- **Role:** Website manager and digital automation engineer, JioFinance
+- **Role:** Applied AI & Digital Product Lead
 - **Canonical URL:** https://shikharsingh87.github.io/
+- **Email:** shikharsingh87@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/shikharsingh87/
 - **GitHub:** https://github.com/shikharsingh87
-- **Core Stack:** Gemini 2.5 Flash, Vertex AI, Cloud Run, Apps Script, Firestore, Document AI, Gemini Vision, Google Chat, Firebase, Playwright, Secret Manager, Sheets API
+- **Core Stack:** Gemini 2.5 Flash, Vertex AI, Cloud Run, Apps Script, Firestore, Document AI, Gemini Vision, Google Chat, Firebase, Playwright, GA4 & GTM, Sheets API
 
 ## About
-I manage the website and app for JioFinance and build the automations around them: email-triggered workflows, chat bots, dashboards and monitoring, mostly on Google Cloud with Gemini as the reasoning layer. Every project keeps a human in the loop and an audit trail behind it.
+I operate where product leadership, automation engineering, and applied AI meet. Over the past decade inside India’s largest financial institutions, I’ve focused on replacing brittle manual handoffs with fast, dependable web platforms and AI-assisted pipelines. Based in Mumbai and open to Dubai & senior leadership roles across Applied AI, Digital Automation, and Platform Delivery.
+
+## Experience
+- **Jio Financial Services** (2023 – Present, Mumbai) — Digital Automation & Platform Delivery: Steered web platform delivery and domain governance across 1,600+ domains including jiofinance.in. Architected unified GA4, GTM, and clickstream telemetry for cross-product funnel visibility. Delivered Applied AI & automation workflows cutting operational turnaround times by up to 60%.
+- **HDFC Bank** (2019 – 2023, Mumbai) — Digital Product & MarTech Ops: Led digital journey rollouts and partner integrations across high-volume retail banking funnels. Streamlined BRD/UAT governance and cross-team sprint coordination across engineering and ops. Standardized campaign tagging and attribution pipelines to improve conversion clarity.
+- **ICICI Bank** (2016 – 2019, Mumbai) — Digital Platforms & Analytics: Supported web platform modernization and customer acquisition journeys at enterprise scale. Built structured reporting dashboards connecting digital channel performance to business KPIs. Coordinated vendor releases and QA readiness for predictable production deployments.
+
+## Certifications
+- Google Cloud Generative AI Leader
+- Google Analytics 4 (GA4) Certification
+- Vertex AI Prompt Design & Orchestration
+- Agile Product Delivery & Scrum Governance
+- Google Tag Manager Advanced Implementation
+- Applied AI & Agentic Automation Foundations
+
+## Toolkit
+- **AI & Automation:** Vertex AI / Gemini, Agentic Workflows, n8n, Make.com, Prompt Pipelines, FastAPI, Local OCR
+- **Web, Data & Analytics:** GA4, Google Tag Manager, Clickstream Analytics, Next.js / React, Payload CMS, Azure DevOps (ADO)
+- **Cloud, Delivery & Scale:** Google Cloud Run, Firestore, Domain Architecture, Partner Integrations, Sprint Management, UAT & BRD Governance
 
 ## Engineering Principles
 - **01. Email or chat as the front door:** People start work where they already are, in an inbox or a chat space, not in a new tool.
@@ -195,4 +214,4 @@ I manage the website and app for JioFinance and build the automations around the
 - **Engineering Highlights:** Ties no-code intake, generative AI and a design tool together | A database acts as the shared queue
 - **Skills:** Generative image workflows, Event-driven design, Plugin integration
 
-_Details generalised to protect confidential company data._
+_Details generalised where needed to protect confidential company data._
