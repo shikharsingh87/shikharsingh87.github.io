@@ -12,7 +12,7 @@ export const SITE = {
   subtitle:
     '14+ years leading digital platforms, MarTech growth, and 9 CTO-sponsored production AI systems across Jio Financial Services, HDFC Bank, ICICI Bank & Ogilvy. Open to Dubai & Abu Dhabi, UAE (30-day notice).',
   description:
-    'Shikhar Singh — Platform Lead for AI Transformation, MarTech & Digital Growth (14+ yrs BFSI/Fintech). 9 production AI systems, 500K–1M visits/mo, 1,600+ domains. Open to Dubai & Abu Dhabi, UAE.',
+    'Shikhar Singh — AI Transformation & MarTech Lead (14+ yrs BFSI). 9 production AI systems, 500K–1M visits/mo, 1,600+ domains. Open to Dubai, UAE.',
   confidentiality: 'Details generalised where needed to protect confidential company data.',
   aboutPrimary:
     'AI transformation, MarTech, and digital platform leader with 14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy. I own both sides of digital growth: the campaign P&L and the web platforms, telemetry, and 9 production AI systems behind it — leading a 35+ person team and presenting directly to CEO and CTO leadership.',
