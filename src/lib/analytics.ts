@@ -12,6 +12,7 @@ export type AnalyticsEvent =
         | 'show_less_projects'
         | 'experience_prev'
         | 'experience_next'
+        | 'faq_toggle'
         | 'linkedin'
         | 'github'
         | 'email';

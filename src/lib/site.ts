@@ -161,6 +161,25 @@ export const TOOLKIT = [
   },
 ];
 
+export const RECRUITER_FAQS = [
+  {
+    q: 'What roles and locations is Shikhar Singh targeting in the UAE and India?',
+    a: 'Targeting Head of AI Transformation & Automation and Head of MarTech & Digital Growth roles. Based in Mumbai, India, and open to relocating to Dubai or Abu Dhabi, UAE (GCC / DIFC) with a 30-day notice period.',
+  },
+  {
+    q: 'What production AI & automation systems has he shipped?',
+    a: 'Designed and built 9 CTO-sponsored production AI and automation solutions at Jio Financial Services — including a Vertex AI / Gemini task agent used daily by 100+ staff, a generative AI purchase-request workflow saving 4,800+ hours/year (~2.5 FTEs), a regulatory complaints platform with SSO/RBAC/audit trails, and automated HR filing saving ~3,300 hours.',
+  },
+  {
+    q: 'What BFSI, fintech, and MarTech scale has he managed?',
+    a: '14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy (WPP). Built jiofinance.in and jfs.in to 500K–1M monthly visits and 5K–10K monthly leads, governed 1,600+ domains, managed INR 250M+ (~AED 11.2M) yearly platform/marketing budgets, scaled HDFC digital savings to 15,000 accounts/month (INR 6B / ~AED 240M portfolio), and automated campaigns reaching 40M customers/month.',
+  },
+  {
+    q: 'What is his core technology, MarTech, and AI governance stack?',
+    a: 'Google Cloud (Vertex AI, Gemini, Cloud Run, Firestore), Agentic AI, n8n, Make.com, Apps Script, Playwright, Azure DevOps, Server-side GA4, GTM, Adobe Analytics, Microsoft Clarity, Salesforce, CleverTap, FirstHive CDP, Looker Studio, Power BI, SQL, Python, plus enterprise controls (RBAC, SSO, audit logging).',
+  },
+];
+
 export const SECTIONS: SectionName[] = [
   'Veere automations',
   'Data and operations platforms',

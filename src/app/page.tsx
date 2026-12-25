@@ -4,6 +4,7 @@ import { DossierCard } from '@/components/DossierCard';
 import { ExperienceCarousel } from '@/components/ExperienceCarousel';
 import { ImpactStrip } from '@/components/ImpactStrip';
 import { JsonLd } from '@/components/JsonLd';
+import { RecruiterFaq } from '@/components/RecruiterFaq';
 import { SiteNav } from '@/components/SiteNav';
 import { TrackedAnchor } from '@/components/TrackedLink';
 import { WorkGrid } from '@/components/WorkGrid';
@@ -12,6 +13,7 @@ import {
   BUILD_STEPS,
   CERTIFICATIONS,
   EXPERIENCE,
+  RECRUITER_FAQS,
   SITE,
   TICKER,
   TOOLKIT,
@@ -84,6 +86,17 @@ export default function Home() {
           position: idx + 1,
           name: p.title,
           url: `${SITE.url}/projects/${p.slug}/`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: RECRUITER_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a,
+          },
         })),
       },
     ],
@@ -223,6 +236,19 @@ export default function Home() {
             <AboutScrubText text={SITE.aboutPrimary} />
             <p className="mt-4 text-sm leading-relaxed text-zinc-400">{SITE.aboutSecondary}</p>
           </div>
+        </section>
+
+        {/* 8. RECRUITER & AI SEARCH FAQ */}
+        <section id="faq" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
+          <div className="mb-6">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+              06 · Executive FAQ
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Quick answers for hiring teams.
+            </h2>
+          </div>
+          <RecruiterFaq />
         </section>
 
         {/* 7. FOOTER */}

@@ -15,7 +15,7 @@ function loadTsModule(relPath) {
   return mod.exports;
 }
 
-const { SITE, PRINCIPLES, TICKER, EXPERIENCE, CERTIFICATIONS, TOOLKIT } = loadTsModule('src/lib/site.ts');
+const { SITE, PRINCIPLES, TICKER, EXPERIENCE, CERTIFICATIONS, TOOLKIT, RECRUITER_FAQS } = loadTsModule('src/lib/site.ts');
 const { projects } = loadTsModule('src/data/projects.ts');
 
 const baseUrl = SITE.url.replace(/\/$/, '');
@@ -46,6 +46,9 @@ const llmsLines = [
   '',
   '## Toolkit',
   ...TOOLKIT.map((t) => `- **${t.title}:** ${t.items.join(', ')}`),
+  '',
+  '## Executive FAQ',
+  ...RECRUITER_FAQS.flatMap((f) => [`- **${f.q}**`, `  ${f.a}`]),
   '',
   '## Engineering Principles',
   ...PRINCIPLES.map((p) => `- **${p.n}. ${p.title}:** ${p.body}`),
