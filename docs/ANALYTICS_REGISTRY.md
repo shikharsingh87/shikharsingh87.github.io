@@ -93,7 +93,7 @@ All `10` Event-scoped custom dimensions registered under **Admin → Data displa
 | `project_nav_click` | `projects/[slug]/page.tsx` | `direction`, `from_slug`, `to_slug` |
 | `scroll_depth` | `ScrollTracker.tsx` | `percent` (`25/50/75/90/100`), `page_path` |
 | `section_view` | `ScrollTracker.tsx` | `section_id`, `page_path` |
-| `dossier_interact` | `DossierCard.tsx` | `action` (`hover` \| `cta`) |
+| `dossier_interact` | `DossierCard.tsx` | `action` (`hover` \| `cta` \| `folder_click`), `destination?` |
 
 *Note:* Every event automatically includes `site_platform` and `site_host` via `pushEvent()`. Append `?debug_gtm=1` to any URL to print `[GTM dataLayer]` payloads in DevTools Console.
 

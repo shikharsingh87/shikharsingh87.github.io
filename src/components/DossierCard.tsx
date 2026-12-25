@@ -1,14 +1,58 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pushEvent } from '@/lib/analytics';
-import { SITE } from '@/lib/site';
+
+const FOLDERS = [
+  {
+    tab: '01 · PROFILE',
+    kicker: 'AI Transformation · MarTech · Digital Growth',
+    title: 'Shikhar Singh',
+    bullets: [
+      '35+ person web team · 500K–1M monthly visits & 1,600+ domains',
+      '9 CTO-sponsored production AI systems (4,800+ hrs/yr saved)',
+      '14+ yrs BFSI & MarTech · Mumbai (Open to Dubai / Abu Dhabi)',
+    ],
+  },
+  {
+    tab: '02 · AI SYSTEMS',
+    kicker: 'CTO-Sponsored Production AI',
+    title: '9 Live AI Systems',
+    bullets: [
+      'Vertex AI / Gemini task agent used daily by 100+ team members',
+      'Purchase request AI cutting 30–45 min drafts down to 1 min',
+      'Audit-ready governance with RBAC, SSO & automated HR filing',
+    ],
+  },
+  {
+    tab: '03 · IMPACT',
+    kicker: 'Scale & P&L Across Tier-1 BFSI',
+    title: 'Jio · HDFC · ICICI',
+    bullets: [
+      'INR 250M+ (~AED 11.2M) yearly platform & marketing budgets',
+      'Scaled digital savings 0 → 15,000 accounts/mo (INR 6B / ~AED 240M)',
+      'Automated event-triggered journeys reaching 40M+ customers/mo',
+    ],
+  },
+];
 
 export function DossierCard() {
-  const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hoveredOnce = useRef(false);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
+  // Auto-advance one folder forward every 4s (pauses on hover)
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setActive((i) => (i + 1) % FOLDERS.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  // 3D wireframe icosahedron behind folder deck
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !canvas.getContext) return;
@@ -118,32 +162,22 @@ export function DossierCard() {
     };
   }, []);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (!hoveredOnce.current) {
-      hoveredOnce.current = true;
-      pushEvent({ event: 'dossier_interact', action: 'hover' });
-    }
-    const card = cardRef.current;
-    if (!card) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-  }
-
-  function handleMouseLeave() {
-    if (cardRef.current) {
-      cardRef.current.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    }
-  }
+  const total = FOLDERS.length;
 
   return (
-    <div className="relative isolate flex w-full max-w-[380px] items-center justify-center">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
-      >
+    <div
+      className="relative isolate flex w-full max-w-[400px] items-center justify-center pt-10"
+      onMouseEnter={() => {
+        setPaused(true);
+        if (!hoveredOnce.current) {
+          hoveredOnce.current = true;
+          pushEvent({ event: 'dossier_interact', action: 'hover' });
+        }
+      }}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* 3D wireframe canvas strictly behind */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
         <canvas
           ref={canvasRef}
           width={640}
@@ -152,53 +186,102 @@ export function DossierCard() {
         />
       </div>
 
-      <div className="relative z-10 w-full">
-        <div className="dossier-back-tab">
-          <span className="font-mono text-[10px] uppercase leading-none tracking-[0.18em] text-zinc-200">
-            DOSSIER · 2026
-          </span>
-        </div>
+      {/* 3-Folder Forward-Stacking Deck */}
+      <div className="relative z-10 h-[335px] w-full">
+        {FOLDERS.map((folder, idx) => {
+          const offset = (idx - active + total) % total; // 0 = front, 1 = middle, 2 = back
+          const isFront = offset === 0;
 
-        <div
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="dossier-card relative z-10 flex min-h-[310px] w-full flex-col justify-between p-7 sm:p-8"
-        >
+          const stackTransform =
+            offset === 0
+              ? 'translate3d(0, 0, 0) scale(1)'
+              : offset === 1
+                ? 'translate3d(0, -18px, 0) scale(0.955)'
+                : 'translate3d(0, -34px, 0) scale(0.91)';
 
-        <div className="dossier-layer-1">
-          <div className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{SITE.fullName}</div>
-          <div className="mt-1 text-sm font-medium text-amberAccent">{SITE.role}</div>
-          <ul className="mt-5 list-none space-y-2 p-0 text-xs leading-relaxed text-zinc-300">
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>35+ person web team · 500K–1M monthly visits &amp; 1,600+ domains</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>9 CTO-sponsored production AI systems (4,800+ hrs/yr saved)</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>14+ yrs BFSI &amp; MarTech · Mumbai (Open to Dubai / Abu Dhabi)</span>
-            </li>
-          </ul>
-        </div>
+          const zClass = offset === 0 ? 'z-30' : offset === 1 ? 'z-20' : 'z-10';
+          const opacityClass = offset === 0 ? 'opacity-100' : offset === 1 ? 'opacity-80' : 'opacity-55';
 
-        <div className="dossier-layer-2 mt-7 border-t border-white/10 pt-5">
-          <a
-            href="#work"
-            onClick={() => {
-              pushEvent({ event: 'dossier_interact', action: 'cta' });
-              pushEvent({ event: 'cta_click', target: 'explore_selected_work', location: 'dossier_card' });
-            }}
-            className="inline-flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2.5 text-xs font-semibold text-obsidian shadow-lg shadow-amberDeep/20 transition-opacity hover:opacity-95"
-          >
-            <span>Explore Selected Work</span>
-            <span>→</span>
-          </a>
-        </div>
-        </div>
+          // Staggered tab position left -> center -> right like a real folder deck
+          const tabPosition =
+            idx === 0 ? 'right-4' : idx === 1 ? 'right-[124px]' : 'left-5';
+
+          return (
+            <div
+              key={folder.tab}
+              onClick={() => {
+                if (!isFront) {
+                  setActive(idx);
+                  pushEvent({ event: 'dossier_interact', action: 'folder_click', destination: folder.tab });
+                }
+              }}
+              style={{ transform: stackTransform }}
+              className={`absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${zClass} ${opacityClass} ${
+                !isFront ? 'cursor-pointer' : ''
+              }`}
+            >
+              {/* Physical Folder Top Tab (no overlap, aligned cleanly to top edge) */}
+              <div
+                className={`absolute -top-[25px] ${tabPosition} inline-flex h-[26px] items-center gap-1.5 rounded-t-xl border border-b-0 border-white/20 bg-[#1a1b23]/80 px-3.5 backdrop-blur-md`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${isFront ? 'bg-amberAccent' : 'bg-zinc-500'}`} />
+                <span className={`font-mono text-[9.5px] uppercase tracking-[0.15em] ${isFront ? 'text-amberAccent' : 'text-zinc-400'}`}>
+                  {folder.tab}
+                </span>
+              </div>
+
+              {/* Matte Smoked-Glass Folder Body */}
+              <div className="dossier-card flex h-full w-full flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <div className="font-mono text-[10.5px] text-amberAccent/90">{folder.kicker}</div>
+                  <div className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    {folder.title}
+                  </div>
+                  <ul className="mt-4 list-none space-y-2 p-0 text-xs leading-relaxed text-zinc-300">
+                    {folder.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <span className="mt-0.5 text-amberAccent">▸</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <a
+                    href="#work"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      pushEvent({ event: 'dossier_interact', action: 'cta' });
+                      pushEvent({ event: 'cta_click', target: 'explore_selected_work', location: 'dossier_card' });
+                    }}
+                    className="inline-flex flex-1 items-center justify-between rounded-xl bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2.5 text-xs font-semibold text-obsidian shadow-lg shadow-amberDeep/20 transition-opacity hover:opacity-95"
+                  >
+                    <span>Explore Selected Work</span>
+                    <span>→</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const nextIdx = (active + 1) % total;
+                      setActive(nextIdx);
+                      pushEvent({
+                        event: 'dossier_interact',
+                        action: 'folder_click',
+                        destination: FOLDERS[nextIdx].tab,
+                      });
+                    }}
+                    aria-label="Next dossier folder"
+                    className="glass-surface inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/15 font-mono text-xs text-zinc-300 transition-colors hover:border-amberAccent/60 hover:text-amberAccent"
+                  >
+                    ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

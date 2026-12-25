@@ -27,7 +27,7 @@ export type AnalyticsEvent =
   | { event: 'project_nav_click'; direction: 'prev' | 'next' | 'back'; from_slug: string; to_slug: string }
   | { event: 'scroll_depth'; percent: 25 | 50 | 75 | 90 | 100; page_path: string }
   | { event: 'section_view'; section_id: string; page_path: string }
-  | { event: 'dossier_interact'; action: 'hover' | 'cta' }
+  | { event: 'dossier_interact'; action: 'hover' | 'cta' | 'folder_click'; destination?: string }
   | { event: 'theme_toggle'; theme: 'dark' | 'light' };
 
 declare global {
