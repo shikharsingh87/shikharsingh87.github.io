@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { pushEvent } from '@/lib/analytics';
 import { SITE } from '@/lib/site';
-import { CopyEmailButton } from './CopyEmailButton';
+import { TelemetryPill } from './TelemetryPill';
 
 const HOME_LINKS = [
   { href: '/#work', label: 'Work' },
@@ -20,7 +20,7 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
     <header className="fixed left-0 right-0 top-4 z-50 flex flex-col items-center px-4">
       <nav
         aria-label="Main"
-        className="glass-pill no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto rounded-full px-3 py-2 sm:gap-5 sm:px-4"
+        className="glass-pill no-scrollbar flex max-w-full items-center gap-2 overflow-visible rounded-full px-3 py-2 sm:gap-5 sm:px-4"
       >
         <Link
           href="/#home"
@@ -30,7 +30,7 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
           }}
           className="flex shrink-0 items-center gap-2 pl-1 pr-2"
         >
-          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
+          <span className="ping-dot h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
           <span className="whitespace-nowrap text-xs font-semibold tracking-tight text-white sm:text-sm">
             {SITE.fullName}
           </span>
@@ -82,12 +82,9 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
             &larr; Back to Portfolio
           </Link>
         )}
-
-        <CopyEmailButton
-          location="header"
-          className="ml-auto inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-[11px] font-medium text-white transition-all hover:bg-amberAccent hover:text-obsidian md:ml-1"
-        />
       </nav>
+
+      <TelemetryPill />
 
       {variant === 'home' && open && (
         <nav

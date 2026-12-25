@@ -27,6 +27,8 @@ const llmsLines = [
   '',
   `- **Name:** ${SITE.fullName}`,
   `- **Role:** ${SITE.role}`,
+  `- **Target Roles:** Head of AI Transformation & Automation | Head of MarTech & Digital Growth`,
+  `- **Target Locations:** Dubai & Abu Dhabi, UAE (Open to relocating, 30-day notice) | Mumbai, India`,
   `- **Canonical URL:** ${baseUrl}/`,
   `- **Email:** ${SITE.email}`,
   `- **LinkedIn:** ${SITE.linkedin}`,

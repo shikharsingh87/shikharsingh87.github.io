@@ -8,9 +8,12 @@ import { FILTERS } from '@/lib/site';
 import { CaseArtwork } from './CaseArtwork';
 import { StatusBadge } from './StatusBadge';
 
+const INITIAL_VISIBLE = 6;
+
 export function WorkGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<'All' | Tag>('All');
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
 
   const trimmed = query.trim().toLowerCase();
 
@@ -35,6 +38,9 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
   }, [projects]);
 
   const isFiltered = filter !== 'All' || trimmed.length > 0;
+  const canCollapse = !isFiltered && matches.length > INITIAL_VISIBLE;
+  const primaryMatches = canCollapse ? matches.slice(0, INITIAL_VISIBLE) : matches;
+  const extraMatches = canCollapse ? matches.slice(INITIAL_VISIBLE) : [];
 
   useEffect(() => {
     if (!trimmed) return;
@@ -43,6 +49,68 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
     }, 600);
     return () => clearTimeout(t);
   }, [trimmed, matches.length]);
+
+  const renderCard = (p: Project, idx: number) => {
+    const globalIdx = projects.indexOf(p);
+    const letter = String.fromCharCode(65 + globalIdx);
+    return (
+      <Link
+        key={p.slug}
+        href={`/projects/${p.slug}/`}
+        onClick={() =>
+          pushEvent({
+            event: 'project_card_click',
+            slug: p.slug,
+            title: p.title,
+            section: p.section,
+            status: p.status,
+            position: globalIdx + 1,
+          })
+        }
+        className={`reveal delay-${idx % 2} case-card glass-surface group flex min-h-[225px] flex-col overflow-hidden rounded-2xl border border-white/10 transition-all hover:border-amberAccent/45 sm:flex-row`}
+      >
+        <div className="relative z-10 flex flex-col justify-between p-5 sm:w-[63%] sm:p-6">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amberAccent">
+                {letter} · {p.section}
+              </span>
+              <StatusBadge status={p.status} />
+            </div>
+            <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-amberAccent sm:text-lg">
+              {p.title}
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.outcome}</p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+            <div className="flex flex-wrap gap-1.5">
+              {p.stackChips.slice(0, 3).map((t) => (
+                <span key={t} className="stack-pill rounded-full px-2 py-0.5 font-mono text-[10px]">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <span className="shrink-0 font-mono text-[11px] text-amberAccent transition-transform group-hover:translate-x-0.5">
+              Case Study →
+            </span>
+          </div>
+        </div>
+
+        <div className="relative flex min-h-[140px] shrink-0 items-center justify-center overflow-hidden bg-[#090a0e] sm:min-h-full sm:w-[37%]">
+          <div className="case-art h-full w-full">
+            <CaseArtwork index={globalIdx} />
+          </div>
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-transparent via-transparent to-[#0d0e12]/90 sm:block" />
+          <div className="case-scrim pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="case-pill-cta rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-obsidian shadow-lg">
+              View case study ↗
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  };
 
   return (
     <div>
@@ -151,64 +219,65 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {matches.map((p) => {
-            const globalIdx = projects.indexOf(p);
-            const num = String(globalIdx + 1).padStart(2, '0');
-            return (
-              <Link
-                key={p.slug}
-                href={`/projects/${p.slug}/`}
-                onClick={() =>
-                  pushEvent({
-                    event: 'project_card_click',
-                    slug: p.slug,
-                    title: p.title,
-                    section: p.section,
-                    status: p.status,
-                    position: globalIdx + 1,
-                  })
-                }
-                className="case-card glass-surface group flex min-h-[225px] flex-col overflow-hidden rounded-2xl border border-white/10 transition-all hover:border-amberAccent/45 sm:flex-row"
+        <>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {primaryMatches.map((p, idx) => renderCard(p, idx))}
+          </div>
+
+          {extraMatches.length > 0 && (
+            <>
+              {/* Smooth CSS grid slide-down drawer (keeps all 12 links in HTML for SEO crawlers) */}
+              <div
+                id="more-projects-drawer"
+                className={`grid transition-[grid-template-rows,opacity,margin] duration-500 ease-out ${
+                  expanded ? 'mt-5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0 pointer-events-none'
+                }`}
+                aria-hidden={!expanded}
               >
-                <div className="relative z-10 flex flex-col justify-between p-5 sm:w-[63%] sm:p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amberAccent">
-                        {num} · {p.section}
-                      </span>
-                      <StatusBadge status={p.status} />
-                    </div>
-                    <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-amberAccent sm:text-lg">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.outcome}</p>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.stackChips.slice(0, 3).map((t) => (
-                        <span key={t} className="stack-pill rounded-full px-2 py-0.5 font-mono text-[10px]">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="shrink-0 font-mono text-[11px] text-amberAccent transition-transform group-hover:translate-x-0.5">
-                      Case Study →
-                    </span>
+                <div className="overflow-hidden">
+                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                    {extraMatches.map((p, idx) => renderCard(p, idx))}
                   </div>
                 </div>
+              </div>
 
-                <div className="relative flex min-h-[140px] shrink-0 items-center justify-center overflow-hidden bg-[#090a0e] sm:min-h-full sm:w-[37%]">
-                  <div className="case-art h-full w-full">
-                    <CaseArtwork index={globalIdx} />
-                  </div>
-                  <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-transparent via-transparent to-[#0d0e12]/90 sm:block" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+              {/* Obsidian & Amber Slider Toggle Bar */}
+              <div className="mt-7 flex items-center gap-4">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-amberAccent/35" />
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls="more-projects-drawer"
+                  onClick={() => {
+                    const next = !expanded;
+                    setExpanded(next);
+                    pushEvent({
+                      event: 'cta_click',
+                      target: next ? 'show_more_projects' : 'show_less_projects',
+                      location: 'work_grid',
+                    });
+                  }}
+                  className="glass-pill group inline-flex cursor-pointer items-center gap-3 rounded-full border border-amberAccent/35 px-5 py-2.5 font-mono text-xs font-medium text-white transition-all hover:border-amberAccent/75 hover:bg-amberAccent/15"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-amberAccent" />
+                  <span>
+                    {expanded
+                      ? 'Show fewer case studies'
+                      : `Slide down ${extraMatches.length} more case studies (${INITIAL_VISIBLE} of ${matches.length})`}
+                  </span>
+                  <span
+                    className={`inline-block text-amberAccent transition-transform duration-300 ${
+                      expanded ? 'rotate-180' : ''
+                    }`}
+                  >
+                    ↓
+                  </span>
+                </button>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/15 to-amberAccent/35" />
+              </div>
+            </>
+          )}
+        </>
       )}
     </div>
   );

@@ -8,13 +8,17 @@ export type AnalyticsEvent =
         | 'explore_selected_work'
         | 'jump_to_case_studies'
         | 'scroll_to_impact'
+        | 'show_more_projects'
+        | 'show_less_projects'
+        | 'experience_prev'
+        | 'experience_next'
         | 'linkedin'
         | 'github'
         | 'email';
       location: string;
       destination?: string;
     }
-  | { event: 'copy_email_click'; location: 'header' | 'footer' }
+  | { event: 'copy_email_click'; location: 'footer' }
   | { event: 'press_link_click'; label: string; destination: string }
   | { event: 'project_card_click'; slug: string; title: string; section: string; status: string; position: number }
   | { event: 'filter_select'; tag: string; result_count: number }
@@ -59,4 +63,5 @@ export function pushEvent(payload: AnalyticsEvent) {
     // Helps verify every click/scroll event live in DevTools without PII.
     console.info('[GTM dataLayer]', enriched);
   }
+  window.dispatchEvent(new CustomEvent('portfolio:datalayer', { detail: enriched }));
 }

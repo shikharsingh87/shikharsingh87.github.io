@@ -5,7 +5,7 @@ import { pushEvent } from '@/lib/analytics';
 import { SITE } from '@/lib/site';
 
 interface CopyEmailButtonProps {
-  location: 'header' | 'footer';
+  location: 'footer';
   className?: string;
 }
 

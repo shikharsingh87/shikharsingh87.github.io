@@ -11,6 +11,19 @@ export function ScrollTracker() {
   const pathname = usePathname() || '/';
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (navEntry?.type === 'reload') {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, []);
+
+  useEffect(() => {
     const firedDepth = new Set<number>();
     const firedSections = new Set<string>();
 
@@ -30,7 +43,7 @@ export function ScrollTracker() {
     window.addEventListener('scroll', checkScroll, { passive: true });
     checkScroll();
 
-    const targets = Array.from(document.querySelectorAll<HTMLElement>('section[id], footer[id]'));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('section[id], footer[id], #press'));
     let observer: IntersectionObserver | null = null;
     if (targets.length > 0 && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(

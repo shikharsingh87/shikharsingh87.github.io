@@ -1,5 +1,7 @@
+import { AboutScrubText } from '@/components/AboutScrubText';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
 import { DossierCard } from '@/components/DossierCard';
+import { ExperienceCarousel } from '@/components/ExperienceCarousel';
 import { ImpactStrip } from '@/components/ImpactStrip';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteNav } from '@/components/SiteNav';
@@ -10,7 +12,6 @@ import {
   BUILD_STEPS,
   CERTIFICATIONS,
   EXPERIENCE,
-  PRESS_LINKS,
   SITE,
   TICKER,
   TOOLKIT,
@@ -27,12 +28,21 @@ export default function Home() {
         jobTitle: SITE.role,
         email: `mailto:${SITE.email}`,
         url: `${SITE.url}/`,
+        workLocation: [
+          { '@type': 'City', name: 'Dubai, UAE' },
+          { '@type': 'City', name: 'Abu Dhabi, UAE' },
+          { '@type': 'City', name: 'Mumbai, India' },
+        ],
         sameAs: [SITE.linkedin, SITE.github],
         worksFor: {
           '@type': 'Organization',
           name: 'Jio Financial Services',
           url: 'https://www.jiofinance.in',
         },
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'University of Mumbai' },
+          { '@type': 'CollegeOrUniversity', name: 'Sant Gadge Maharaj College, Mumbai' },
+        ],
         hasOccupation: EXPERIENCE.map((exp) => ({
           '@type': 'Role',
           roleName: exp.role,
@@ -85,26 +95,26 @@ export default function Home() {
       <div className="prog" aria-hidden="true" />
       <SiteNav variant="home" />
 
-      <main className="pb-12 pt-24 sm:pt-28">
+      <main className="pb-12 pt-28">
         {/* HERO SECTION */}
         <section
           id="home"
-          className="relative mx-auto flex min-h-[calc(100vh-7rem)] max-w-6xl flex-col justify-between overflow-x-clip px-5 pb-10 pt-6 sm:px-8"
+          className="relative mx-auto flex max-w-6xl flex-col justify-between px-5 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-5"
         >
-          <div className="mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 py-4 lg:grid-cols-12 lg:gap-12">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 py-1 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-5 lg:col-span-6">
-              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
+              <h1 className="hero-rise text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
                 Shikhar Singh <span className="font-normal text-zinc-500">—</span>
                 <br />
                 Turning complex fintech ops into{' '}
-                <span className="bg-gradient-to-r from-amberAccent via-amberWarm to-orange-400 bg-clip-text text-transparent">
+                <span className="hero-rise hero-d1 inline-block bg-gradient-to-r from-amberAccent via-amberWarm to-orange-400 bg-clip-text text-transparent">
                   shipped AI &amp; web systems.
                 </span>
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">{SITE.subtitle}</p>
+              <p className="hero-rise hero-d2 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">{SITE.subtitle}</p>
             </div>
 
-            <div className="dossier-stage flex justify-center pt-8 lg:col-span-6 lg:justify-end lg:pt-2">
+            <div className="dossier-stage hero-rise hero-d3 flex justify-center pt-2 lg:col-span-6 lg:justify-center lg:pt-0">
               <DossierCard />
             </div>
           </div>
@@ -112,41 +122,8 @@ export default function Home() {
           <ImpactStrip />
         </section>
 
-        {/* 1. THE PLATFORM IN THE PRESS */}
-        <section id="press" className="mx-auto max-w-6xl px-5 py-4 sm:px-8">
-          <div className="glass-surface rounded-2xl border border-white/10 px-4 py-3 sm:px-5">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
-              <div className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-amberAccent lg:border-r lg:border-white/10 lg:pr-5">
-                The Platform in the Press
-              </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-1 lg:items-center lg:gap-0 lg:divide-x lg:divide-white/10">
-                {PRESS_LINKS.map((item, idx) => (
-                  <TrackedAnchor
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    event={{ event: 'press_link_click', label: item.label, destination: item.href }}
-                    className={`group flex min-w-0 items-center justify-between gap-2 text-xs text-zinc-300 transition-colors hover:text-amberAccent lg:flex-1 ${
-                      idx === PRESS_LINKS.length - 1 ? 'lg:pl-5' : 'lg:px-5'
-                    }`}
-                  >
-                    <span className="truncate">
-                      <span className="mr-1.5 font-mono text-[10px] text-zinc-500">{item.tag}</span>
-                      {item.label}
-                    </span>
-                    <span className="shrink-0 font-mono text-[11px] text-zinc-500 group-hover:text-amberAccent">
-                      {item.action} ↗
-                    </span>
-                  </TrackedAnchor>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. SELECTED WORK (ALL 12 PROJECTS + LEVEL-2 CASE STUDY PAGES) */}
-        <section id="work" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        {/* 1. SELECTED WORK (ALL 12 PROJECTS + LEVEL-2 CASE STUDY PAGES) */}
+        <section id="work" className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:px-8 sm:pt-8">
           <div className="mb-8">
             <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
               01 · Selected Work
@@ -182,81 +159,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. WHAT I HAVE DELIVERED */}
+        {/* 4. WHAT I HAVE DELIVERED (7-CARD MANUAL CAROUSEL) */}
         <section id="experience" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+          <ExperienceCarousel />
+        </section>
+
+        {/* 5. HOW I BUILD */}
+        <section id="approach" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
           <div className="mb-8">
             <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
-              02 · What I Have Delivered
+              03 · How I Build
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Organizations &amp; Impact
+              Calm systems, measurable outcomes.
             </h2>
           </div>
-
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {EXPERIENCE.map((exp) => (
-              <div key={exp.company} className="glass-surface rounded-2xl border border-white/10 p-6">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-amberAccent">
-                    {exp.period}
-                  </span>
-                  <span className="stack-pill rounded-full px-2 py-0.5 font-mono text-[10px]">{exp.city}</span>
-                </div>
-                <h3 className="text-base font-semibold text-white sm:text-lg">{exp.company}</h3>
-                <p className="mt-0.5 text-xs text-zinc-400">{exp.role}</p>
-                <ul className="mt-4 list-none space-y-2.5 p-0 text-xs leading-relaxed text-zinc-300">
-                  {exp.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2">
-                      <span className="mt-0.5 text-amberAccent">▸</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+            {BUILD_STEPS.map((s, idx) => (
+              <div key={s.step} className={`reveal delay-${idx % 3} glass-surface rounded-2xl border border-white/10 p-6`}>
+                <div className="mb-2 font-mono text-[11px] text-amberAccent">{s.step}</div>
+                <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">{s.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 5. HOW I BUILD + ABOUT */}
-        <section id="about" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
-                03 · How I Build
-              </p>
-              <h2 className="mb-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                Calm systems, measurable outcomes.
-              </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {BUILD_STEPS.map((s) => (
-                  <div key={s.step} className="glass-surface rounded-2xl p-5">
-                    <div className="mb-2 font-mono text-[11px] text-amberAccent">{s.step}</div>
-                    <p className="text-xs leading-relaxed text-zinc-300">{s.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-center lg:col-span-5">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
-                04 · About
-              </p>
-              <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">{SITE.aboutPrimary}</p>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{SITE.aboutSecondary}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. 3-COLUMN TOOLKIT STRIP */}
+        {/* 6. TOOLKIT */}
         <section id="toolkit" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
           <div className="mb-8">
             <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
-              05 · Toolkit
+              04 · Toolkit
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Stack &amp; Systems</h2>
           </div>
 
-          <div className="glass-surface grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="glass-surface reveal grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
             {TOOLKIT.map((col) => (
               <div key={col.title} className="p-6 sm:p-7">
                 <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-amberAccent">{col.title}</h3>
@@ -269,6 +206,22 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 7. ABOUT */}
+        <section id="about" className="mx-auto max-w-6xl border-t border-white/10 px-5 py-14 sm:px-8">
+          <div className="mb-6">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+              05 · About
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Product, AI &amp; delivery.
+            </h2>
+          </div>
+          <div className="glass-surface reveal rounded-2xl border border-white/10 p-6 sm:p-8">
+            <AboutScrubText text={SITE.aboutPrimary} />
+            <p className="mt-4 text-sm leading-relaxed text-zinc-400">{SITE.aboutSecondary}</p>
           </div>
         </section>
 
@@ -308,7 +261,7 @@ export default function Home() {
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-6 font-mono text-[11px] text-zinc-500 sm:flex-row">
-            <span>© 2026 {SITE.fullName} · shikharsingh87.github.io</span>
+            <span>© 2026 {SITE.fullName} · {SITE.location}</span>
             <span>{SITE.confidentiality}</span>
           </div>
         </footer>

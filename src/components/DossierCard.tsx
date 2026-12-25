@@ -16,10 +16,10 @@ export function DossierCard() {
     if (!ctx) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const size = 440;
+    const size = 640;
     const cx = size / 2;
     const cy = size / 2;
-    const radius = 152;
+    const radius = 235;
 
     const t = (1 + Math.sqrt(5)) / 2;
     const verts = [
@@ -71,8 +71,14 @@ export function DossierCard() {
       });
 
       ctx.beginPath();
-      ctx.ellipse(cx, cy, radius * 1.18, radius * 0.4, -0.32, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.16)';
+      ctx.ellipse(cx, cy, radius * 1.18, radius * 0.42, -0.32, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 1.08, radius * 0.36, 0.42, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -85,16 +91,16 @@ export function DossierCard() {
         ctx.lineTo(b.x, b.y);
         ctx.strokeStyle =
           idx % 3 === 0
-            ? `rgba(255, 255, 255, ${0.06 + depth * 0.14})`
-            : `rgba(245, 158, 11, ${0.1 + depth * 0.32})`;
-        ctx.lineWidth = 1;
+            ? `rgba(255, 255, 255, ${0.14 + depth * 0.22})`
+            : `rgba(245, 158, 11, ${0.22 + depth * 0.42})`;
+        ctx.lineWidth = 1.25;
         ctx.stroke();
       });
 
       projected.forEach((p) => {
-        const alpha = Math.max(0.2, Math.min(0.85, (p.z + 1) * 0.42));
+        const alpha = Math.max(0.35, Math.min(0.95, (p.z + 1) * 0.5));
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(251, 146, 60, ${alpha})`;
         ctx.fill();
       });
@@ -133,14 +139,18 @@ export function DossierCard() {
   }
 
   return (
-    <div className="relative inline-flex w-full max-w-[400px] items-center justify-center">
-      <canvas
-        ref={canvasRef}
-        width={440}
-        height={440}
+    <div className="relative isolate flex w-full max-w-[380px] items-center justify-center">
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[440px] w-[440px] max-h-[125vw] max-w-[125vw] -translate-x-1/2 -translate-y-1/2"
-      />
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+      >
+        <canvas
+          ref={canvasRef}
+          width={640}
+          height={640}
+          className="aspect-square h-[620px] w-[620px] shrink-0 max-h-[96vw] max-w-[96vw]"
+        />
+      </div>
 
       <div
         ref={cardRef}
@@ -160,15 +170,15 @@ export function DossierCard() {
           <ul className="mt-5 list-none space-y-2 p-0 text-xs leading-relaxed text-zinc-300">
             <li className="flex items-start gap-2">
               <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>High-traffic web platforms &amp; 1,600+ domain footprint</span>
+              <span>35+ person web team · 500K–1M monthly visits &amp; 1,600+ domains</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>Clickstream, GA4 &amp; GTM telemetry architecture</span>
+              <span>9 CTO-sponsored production AI systems (4,800+ hrs/yr saved)</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="mt-0.5 text-amberAccent">▸</span>
-              <span>Agentic workflows &amp; enterprise ops automation</span>
+              <span>14+ yrs BFSI &amp; MarTech · Mumbai (Open to Dubai / Abu Dhabi)</span>
             </li>
           </ul>
         </div>

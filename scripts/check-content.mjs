@@ -21,6 +21,7 @@ try {
 
 // Public profile links explicitly approved for src/lib/site.ts
 const ALLOWED = new Set([
+  'shikhar.singh87@gmail.com',
   'shikharsingh87@gmail.com',
   'https://www.linkedin.com/in/shikharsingh87/',
   'https://shikharsingh87.github.io',

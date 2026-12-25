@@ -3,77 +3,130 @@ import type { IconName, SectionName, Tag } from '@/data/types';
 export const SITE = {
   name: 'Shikhar',
   fullName: 'Shikhar Singh',
-  role: 'Applied AI & Digital Product Lead',
+  role: 'Platform Lead — AI Transformation, MarTech & Digital Growth',
   url: 'https://shikharsingh87.github.io',
-  email: 'shikharsingh87@gmail.com',
+  email: 'shikhar.singh87@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shikharsingh87/',
   github: 'https://github.com/shikharsingh87',
   headline: 'Shikhar Singh — Turning complex fintech ops into shipped AI & web systems.',
-  subtitle: 'Digital Automation, Applied AI, and Product Delivery across high-traffic fintech platforms.',
+  subtitle:
+    '14+ years leading digital platforms, MarTech growth, and 9 CTO-sponsored production AI systems across Jio Financial Services, HDFC Bank, ICICI Bank & Ogilvy. Open to Dubai & Abu Dhabi, UAE (30-day notice).',
   description:
-    'Portfolio of Shikhar Singh, Applied AI & Digital Product Lead at Jio Financial Services. 12 Google Cloud, Vertex AI, Gemini, GA4/GTM, and automation case studies.',
+    'Shikhar Singh — Platform Lead for AI Transformation, MarTech & Digital Growth (14+ yrs BFSI/Fintech). 9 production AI systems, 500K–1M visits/mo, 1,600+ domains. Open to Dubai & Abu Dhabi, UAE.',
   confidentiality: 'Details generalised where needed to protect confidential company data.',
   aboutPrimary:
-    'I operate where product leadership, automation engineering, and applied AI meet. Over the past decade inside India’s largest financial institutions, I’ve focused on replacing brittle manual handoffs with fast, dependable web platforms and AI-assisted pipelines.',
+    'AI transformation, MarTech, and digital platform leader with 14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy. I own both sides of digital growth: the campaign P&L and the web platforms, telemetry, and 9 production AI systems behind it — leading a 35+ person team and presenting directly to CEO and CTO leadership.',
   aboutSecondary:
-    'Based in Mumbai and open to Dubai & senior leadership roles across Applied AI, Digital Automation, and Platform Delivery.',
-  location: 'Mumbai, India',
+    'MBA (Marketing, University of Mumbai) · BMS · Based in Mumbai, India — open to relocating to Dubai or Abu Dhabi, UAE (30-day notice).',
+  location: 'Mumbai, India · Open to Dubai / Abu Dhabi, UAE',
 };
 
 export const IMPACT_METRICS = [
-  { target: 1600, suffix: '+', label: 'Domains', display: '1,600+' },
-  { target: 60, suffix: '%', label: 'Faster TAT', display: '60%' },
-  { target: 12, suffix: '', label: 'Shipped Systems', display: '12' },
-  { target: 3, suffix: '×', label: 'Delivery Scale', display: '3×' },
+  { target: 1600, suffix: '+', label: 'Domains Governed', display: '1,600+' },
+  { target: 4800, suffix: '+', label: 'Hrs/Yr Saved (AI)', display: '4,800+' },
+  { target: 15000, suffix: '+', label: 'Monthly Accounts', display: '15,000+' },
+  { target: 40, suffix: 'M+', label: 'Campaign Reach/Mo', display: '40M+' },
 ];
 
 export const PRESS_LINKS = [
-  { tag: 'Launch · 2025', label: 'JioFinance Web Platform', action: 'Visit', href: 'https://www.jiofinance.in' },
-  { tag: 'Ecosystem · 2025', label: 'JFS Digital Footprint', action: 'Read', href: 'https://www.jfs.in' },
+  { tag: '500K–1M Visits/Mo', label: 'JioFinance Web Platform', action: 'Visit', href: 'https://www.jiofinance.in' },
+  { tag: 'Group Footprint', label: 'JFS Digital Ecosystem', action: 'Read', href: 'https://www.jfs.in' },
   { tag: 'Open R&D · 2026', label: 'Applied AI Prototypes', action: 'GitHub', href: 'https://github.com/shikharsingh87' },
 ];
 
 export const CERTIFICATIONS = [
-  'Google Cloud Generative AI Leader',
-  'Google Analytics 4 (GA4) Certification',
-  'Vertex AI Prompt Design & Orchestration',
-  'Agile Product Delivery & Scrum Governance',
-  'Google Tag Manager Advanced Implementation',
-  'Applied AI & Agentic Automation Foundations',
+  'Generative AI with Large Language Models (Coursera, 2024)',
+  'Applying Data Analytics in Marketing (Coursera, 2024)',
+  'Artificial Intelligence in Marketing (Coursera, 2023)',
+  'Introduction to Scrum Master Training (Coursera, 2023)',
+  'IAB Digital Marketing & Media Foundations (Pristine, 2017)',
+  'MBA, Marketing — University of Mumbai (2010–2012)',
 ];
 
 export const EXPERIENCE = [
   {
-    period: '2023 – Present',
+    period: 'Apr 2025 – Present',
     city: 'Mumbai',
-    company: 'Jio Financial Services',
-    role: 'Digital Automation & Platform Delivery',
+    company: 'Jio Finance Platform & Service Ltd',
+    role: 'Platform Lead – Digital Platforms, Applied AI & MarTech',
     bullets: [
-      'Steered web platform delivery and domain governance across 1,600+ domains including jiofinance.in.',
-      'Architected unified GA4, GTM, and clickstream telemetry for cross-product funnel visibility.',
-      'Delivered Applied AI & automation workflows cutting operational turnaround times by up to 60%.',
+      'Lead 35+ website team (8 direct reports + partners); scaled jiofinance.in & jfs.in to 500K–1M visits/mo & 5K–10K leads/mo (+25% QoQ).',
+      'Built 9 CTO-sponsored production AI solutions: purchase request AI (4,800+ hrs/yr saved), Vertex AI task agent (100+ users), & HR filing (3,300 hrs saved).',
+      'Own channel P&L, server-side GA4, brief-to-Figma AI, 1,600+ domains, SSL/email security; present to CEO & technology leadership.',
     ],
   },
   {
-    period: '2019 – 2023',
+    period: 'Nov 2023 – Mar 2025',
+    city: 'Mumbai',
+    company: 'Jio Financial Services Ltd',
+    role: 'Lead – Brand & Marketing Platforms',
+    bullets: [
+      'Managed INR 250M platform & INR 30M marketing yearly budgets (~AED 11.2M total).',
+      'Set up the group web platform & MarTech foundation across product, engineering, and compliance.',
+      'Connected CDP/CRM attribution journeys and led the AI platform vendor evaluation.',
+    ],
+  },
+  {
+    period: 'Sep 2022 – Oct 2023',
+    city: 'India',
+    company: 'Jio Insurance Broking Ltd',
+    role: 'AGM – Digital Growth & Marketing Automation',
+    bullets: [
+      'Built an automated multi-stage remarketing funnel that increased insurance revenue by 11%.',
+      'Achieved a 21% funnel conversion rate through customer segmentation and cohort analysis.',
+      'Evaluated, selected, and launched marketing automation platforms with end-to-end ROI tracking.',
+    ],
+  },
+  {
+    period: 'Mar 2021 – Sep 2022',
     city: 'Mumbai',
     company: 'HDFC Bank',
-    role: 'Digital Product & MarTech Ops',
+    role: 'Senior Manager – Digital Acquisition',
     bullets: [
-      'Led digital journey rollouts and partner integrations across high-volume retail banking funnels.',
-      'Streamlined BRD/UAT governance and cross-team sprint coordination across engineering and ops.',
-      'Standardized campaign tagging and attribution pipelines to improve conversion clarity.',
+      'Scaled digital savings account opening from 0 to 15,000 accounts/mo, building an INR 6B (~AED 240M) portfolio.',
+      'Improved onboarding conversion by 10% and portfolio revenue by 12%; cut customer attrition by 4%.',
+      'Led 9 team members & agency partners; directed Adobe Analytics, CleverTap & Google Analytics integrations.',
     ],
   },
   {
-    period: '2016 – 2019',
+    period: 'Apr 2019 – Feb 2021',
     city: 'Mumbai',
     company: 'ICICI Bank',
-    role: 'Digital Platforms & Analytics',
+    role: 'Senior Product Manager – Digital Channel',
     bullets: [
-      'Supported web platform modernization and customer acquisition journeys at enterprise scale.',
-      'Built structured reporting dashboards connecting digital channel performance to business KPIs.',
-      'Coordinated vendor releases and QA readiness for predictable production deployments.',
+      'Launched paperless card & personal loan journeys (800 cards issued & 250 loans disbursed daily).',
+      'Built instant Personal Loan on Credit Card with one-click disbursement; grew digital cross-sell by 25% (team of 15).',
+      'Directed digital offers to a pre-approved customer base worth INR 4.5B (~AED 180M), refreshed monthly.',
+    ],
+  },
+  {
+    period: 'Dec 2016 – Mar 2019',
+    city: 'Mumbai',
+    company: 'HDFC Bank',
+    role: 'Manager – Marketing Campaigns',
+    bullets: [
+      'Led a 15-person team with an INR 80M/mo (~AED 3.2M) campaign budget, owning P&L & ROI across cards and accounts.',
+      'Automated event-triggered campaigns reaching 40M customers/month across email, SMS, web, and mobile app.',
+      'Increased account opening by 18%, account activation by 8%, and card activation by 4%.',
+    ],
+  },
+  {
+    period: 'Jul 2014 – Dec 2016',
+    city: 'Mumbai',
+    company: 'OgilvyOne Worldwide (WPP)',
+    role: 'Group Account Manager',
+    bullets: [
+      'Led a team of 4 delivering digital & social media campaigns for ICICI Bank, Cadbury 5 Star, Abbott, and MP Tourism.',
+      'Owned client strategy, creative coordination, and digital campaign performance.',
+    ],
+  },
+  {
+    period: 'Jan 2012 – Jul 2014',
+    city: 'Mumbai',
+    company: 'Social Wavelength (WPP)',
+    role: 'Assistant Manager – Account Management',
+    bullets: [
+      'Managed 6 client accounts, advertising budgets, media rates, and a cross-functional team of 25.',
     ],
   },
 ];
@@ -81,30 +134,30 @@ export const EXPERIENCE = [
 export const BUILD_STEPS = [
   {
     step: '01 · Frame',
-    body: 'Strip the operational bottleneck down to inputs, handoffs, and latency before touching tooling.',
+    body: 'Strip the operational bottleneck down to rules, audit controls (RBAC/SSO), and latency before touching tooling.',
   },
   {
     step: '02 · Ship',
-    body: 'Build lean, observable workflows using AI orchestration, clean APIs, and disciplined telemetry.',
+    body: 'Build CTO-grade workflows on Vertex AI, Cloud Run, and MarTech APIs — judged by hours saved and daily adoption.',
   },
   {
     step: '03 · Scale',
-    body: 'Document the blueprint, wire GA4/clickstream tracking, and hand over systems teams can run smoothly.',
+    body: 'Wire server-side GA4, GTM, and clickstream telemetry so funnel ROI and operational SLAs stay measurable.',
   },
 ];
 
 export const TOOLKIT = [
   {
     title: 'AI & Automation',
-    items: ['Vertex AI / Gemini', 'Agentic Workflows', 'n8n', 'Make.com', 'Prompt Pipelines', 'FastAPI', 'Local OCR'],
+    items: ['Vertex AI / Gemini', 'Agentic AI', 'LLM Strategy & Governance', 'n8n & Make.com', 'Apps Script', 'Playwright', 'RBAC / SSO / Audit Trails'],
   },
   {
-    title: 'Web, Data & Analytics',
-    items: ['GA4', 'Google Tag Manager', 'Clickstream Analytics', 'Next.js / React', 'Payload CMS', 'Azure DevOps (ADO)'],
+    title: 'MarTech, Data & Analytics',
+    items: ['GA4 (Server-side)', 'Google Tag Manager', 'Adobe Analytics', 'Microsoft Clarity', 'Salesforce & CleverTap', 'FirstHive CDP & ZineOne', 'Looker Studio, Power BI, SQL & Python'],
   },
   {
     title: 'Cloud, Delivery & Scale',
-    items: ['Google Cloud Run', 'Firestore', 'Domain Architecture', 'Partner Integrations', 'Sprint Management', 'UAT & BRD Governance'],
+    items: ['Google Cloud Run', 'Firestore', 'Azure DevOps (ADO)', '1,600+ Domain Governance', 'Budget & P&L Ownership', 'UAT, BRD & Vendor Ops'],
   },
 ];
 

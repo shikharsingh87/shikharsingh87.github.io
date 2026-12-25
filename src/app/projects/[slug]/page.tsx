@@ -114,7 +114,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <div className="flex flex-col justify-center p-7 sm:p-10 md:col-span-8">
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent">
-                Case Study {String(i + 1).padStart(2, '0')} · {p.section}
+                Case Study {String.fromCharCode(65 + i)} · {p.section}
               </span>
               <StatusBadge status={p.status} />
             </div>
