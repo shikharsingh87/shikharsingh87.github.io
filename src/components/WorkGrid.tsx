@@ -102,7 +102,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
             <CaseArtwork index={globalIdx} />
           </div>
           <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-transparent via-transparent to-[#0d0e12]/90 sm:block" />
-          <div className="case-scrim pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="case-scrim pointer-events-none absolute inset-0 hidden items-center justify-center sm:flex">
             <span className="case-pill-cta rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-obsidian shadow-lg">
               View case study ↗
             </span>

@@ -24,7 +24,7 @@ function summarize(payload: Record<string, unknown>): string {
   return String(payload.location || '');
 }
 
-/** Compact live GTM / GA4 telemetry pill in the navbar showing real-time clicks & scroll events. */
+/** Compact live GTM/GA4 telemetry pill: dot + count on mobile row, full event label on desktop. */
 export function TelemetryPill() {
   const [open, setOpen] = useState(false);
   const [events, setEvents] = useState<LoggedEvent[]>([]);
@@ -59,23 +59,21 @@ export function TelemetryPill() {
   const latest = events[0];
 
   return (
-    <div className="relative mt-2 self-end shrink-0 sm:fixed sm:right-5 sm:top-4 sm:mt-0 sm:z-50">
+    <div className="relative z-50 shrink-0 sm:fixed sm:right-5 sm:top-4">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Toggle live GA4 and GTM event stream"
-        className="glass-pill inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-amberAccent/35 px-3.5 py-2 font-mono text-[11px] text-amberAccent transition-all hover:border-amberAccent/70 hover:bg-amberAccent/15"
+        className="glass-pill inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-amberAccent/35 px-2.5 py-2 font-mono text-[11px] text-amberAccent transition-all hover:border-amberAccent/70 hover:bg-amberAccent/15 sm:gap-2 sm:px-3.5"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-amberAccent" />
-        <span>
+        <span className="h-2 w-2 rounded-full bg-amberAccent" />
+        <span className="hidden sm:inline">
           {latest ? `${latest.event}${latest.detail ? ` · ${latest.detail}` : ''}` : 'GA4 · GTM Live'}
         </span>
-        {events.length > 0 && (
-          <span className="rounded-full bg-amberAccent px-1.5 py-0.5 text-[9px] font-bold leading-none text-obsidian">
-            {events.length}
-          </span>
-        )}
+        <span className="rounded-full bg-amberAccent px-1.5 py-0.5 text-[9.5px] font-bold leading-none text-obsidian">
+          {events.length}
+        </span>
       </button>
 
       {open && (

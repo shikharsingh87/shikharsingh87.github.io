@@ -44,9 +44,9 @@ export function ExperienceCarousel() {
 
   return (
     <div>
-      {/* Header + Top-Right Manual Controls */}
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+      {/* Header + Top-Right Manual Controls (stacked vertically on the right in the same row) */}
+      <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="min-w-0">
           <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
             02 · What I Have Delivered
           </p>
@@ -55,7 +55,7 @@ export function ExperienceCarousel() {
           </h2>
         </div>
 
-        <div className="flex items-center gap-3 self-start sm:self-auto">
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
           <span className="font-mono text-[11px] text-zinc-400">
             {String(activeIndex + 1).padStart(2, '0')} / {String(EXPERIENCE.length).padStart(2, '0')}
           </span>
@@ -65,7 +65,7 @@ export function ExperienceCarousel() {
               onClick={() => scrollByCard(-1)}
               disabled={!canPrev}
               aria-label="Previous organization"
-              className="glass-surface inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-sm text-white transition-all hover:border-amberAccent/60 hover:text-amberAccent disabled:cursor-not-allowed disabled:opacity-35"
+              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-sm text-white transition-all hover:border-amberAccent/60 hover:text-amberAccent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             >
               &larr;
             </button>
@@ -74,7 +74,7 @@ export function ExperienceCarousel() {
               onClick={() => scrollByCard(1)}
               disabled={!canNext}
               aria-label="Next organization"
-              className="glass-surface inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-sm text-white transition-all hover:border-amberAccent/60 hover:text-amberAccent disabled:cursor-not-allowed disabled:opacity-35"
+              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-sm text-white transition-all hover:border-amberAccent/60 hover:text-amberAccent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             >
               &rarr;
             </button>
