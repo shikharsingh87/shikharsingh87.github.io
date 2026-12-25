@@ -152,17 +152,19 @@ export function DossierCard() {
         />
       </div>
 
-      <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="dossier-card relative z-10 flex min-h-[310px] w-full flex-col justify-between p-7 sm:p-8"
-      >
+      <div className="relative z-10 w-full">
         <div className="dossier-back-tab">
           <span className="font-mono text-[10px] uppercase leading-none tracking-[0.18em] text-zinc-200">
             DOSSIER · 2026
           </span>
         </div>
+
+        <div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="dossier-card relative z-10 flex min-h-[310px] w-full flex-col justify-between p-7 sm:p-8"
+        >
 
         <div className="dossier-layer-1">
           <div className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{SITE.fullName}</div>
@@ -195,6 +197,7 @@ export function DossierCard() {
             <span>Explore Selected Work</span>
             <span>→</span>
           </a>
+        </div>
         </div>
       </div>
     </div>

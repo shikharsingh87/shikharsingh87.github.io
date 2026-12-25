@@ -100,16 +100,16 @@ a { color: inherit; text-decoration: none; }
 
 .dossier-back-tab {
   position: absolute;
-  top: -20px;
+  top: -32px;
   left: 24px;
-  padding: 6px 18px;
+  z-index: 1;
+  padding: 5px 16px 14px;
   border-radius: 12px 12px 0 0;
-  background: linear-gradient(180deg, rgba(56, 58, 70, 0.48) 0%, rgba(24, 25, 32, 0.42) 100%);
+  background: linear-gradient(180deg, rgba(56, 58, 70, 0.56) 0%, rgba(24, 25, 32, 0.48) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-bottom: none;
-  transform: translateZ(-12px);
   white-space: nowrap;
   box-shadow: 0 -6px 18px -6px rgba(245, 158, 11, 0.22);
 }

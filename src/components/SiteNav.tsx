@@ -77,9 +77,9 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
             </>
           ) : (
             <Link
-              href="/#work"
+              href="/"
               onClick={() =>
-                pushEvent({ event: 'nav_click', label: 'All projects', destination: '/#work', menu: 'project_back' })
+                pushEvent({ event: 'nav_click', label: 'Back to Portfolio', destination: '/', menu: 'project_back' })
               }
               className="whitespace-nowrap px-2 text-xs text-zinc-400 transition-colors hover:text-amberAccent"
             >

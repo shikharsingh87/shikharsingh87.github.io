@@ -98,7 +98,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <main className="mx-auto max-w-5xl px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
         <div className="mb-8 flex items-center gap-2 font-mono text-xs text-zinc-400">
           <TrackedLink
-            href="/#work"
+            href="/"
             event={{ event: 'project_nav_click', direction: 'back', from_slug: p.slug, to_slug: 'home' }}
             className="inline-flex items-center gap-2 transition-colors hover:text-amberAccent"
           >

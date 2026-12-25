@@ -32,6 +32,10 @@ export const PRESS_LINKS = [
   { tag: '500K–1M Visits/Mo', label: 'JioFinance Web Platform', action: 'Visit', href: 'https://www.jiofinance.in' },
   { tag: 'Group Footprint', label: 'JFS Digital Ecosystem', action: 'Read', href: 'https://www.jfs.in' },
   { tag: 'Open R&D · 2026', label: 'Applied AI Prototypes', action: 'GitHub', href: 'https://github.com/shikharsingh87' },
+  { tag: '1,600+ Domains', label: 'Enterprise Web Governance', action: 'Case F', href: '/projects/domains/' },
+  { tag: '9 AI Systems', label: 'CTO-Sponsored Production AI', action: 'Case A', href: '/projects/brn/' },
+  { tag: '4,800+ Hrs/Yr', label: 'Generative Purchase Flow', action: 'Case B', href: '/projects/invoice/' },
+  { tag: '100+ Users', label: 'Vertex AI Task Agent', action: 'Case C', href: '/projects/sheetbot/' },
 ];
 
 export const CERTIFICATIONS = [
