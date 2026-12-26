@@ -5,7 +5,7 @@
 - **Name:** Shikhar Singh
 - **Role:** Platform Lead — AI Transformation, MarTech & Digital Growth
 - **Target Roles:** Head of AI Transformation & Automation | Head of MarTech & Digital Growth
-- **Target Locations:** Dubai & Abu Dhabi, UAE (Open to relocating, 30-day notice) | Mumbai, India
+- **Location:** Mumbai, India
 - **Canonical URL:** https://shikharsingh87.github.io/
 - **Email:** shikhar.singh87@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/shikharsingh87/
@@ -13,10 +13,10 @@
 - **Core Stack:** Gemini 2.5 Flash, Vertex AI, Cloud Run, Apps Script, Firestore, Document AI, Gemini Vision, Google Chat, Firebase, Playwright, GA4 & GTM, Sheets API
 
 ## About
-AI transformation, MarTech, and digital platform leader with 14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy. I own both sides of digital growth: the campaign P&L and the web platforms, telemetry, and 9 production AI systems behind it — leading a 35+ person team and presenting directly to CEO and CTO leadership. MBA (Marketing, University of Mumbai) · BMS · Based in Mumbai, India — open to relocating to Dubai or Abu Dhabi, UAE (30-day notice).
+AI transformation, MarTech, and digital platform leader with 14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy. I own both sides of digital growth: the campaign P&L and the web platforms, telemetry, and 9 production AI systems behind it — leading a 35+ person team and presenting directly to CEO and CTO leadership. MBA (Marketing, University of Mumbai) · BMS · Based in Mumbai, India.
 
 ## Experience
-- **Jio Finance Platform & Service Ltd** (Apr 2025 – Present, Mumbai) — Platform Lead – Digital Platforms, Applied AI & MarTech: Lead 35+ website team (8 direct reports + partners); scaled jiofinance.in & jfs.in to 500K–1M visits/mo & 5K–10K leads/mo (+25% QoQ). Built 9 CTO-sponsored production AI solutions: purchase request AI (4,800+ hrs/yr saved), Vertex AI task agent (100+ users), & HR filing (3,300 hrs saved). Own channel P&L, server-side GA4, brief-to-Figma AI, 1,600+ domains, SSL/email security; present to CEO & technology leadership.
+- **Jio Finance Platform & Service Ltd** (Apr 2025 – Present, Mumbai) — Platform Lead – Digital Platforms, Applied AI & MarTech: Lead 35+ website team (8 direct reports + partners); scaled jiofinance.in & jfs.in to 500K–1M visits/mo & 5K–10K leads/mo (up to 25% quarter on quarter). Built 9 CTO-sponsored production AI solutions: purchase request AI (4,800+ hrs/yr saved), Vertex AI task agent (100+ users), & HR filing (3,300 hrs saved). Own channel P&L, server-side GA4, brief-to-Figma AI, 1,600+ domains, SSL/email security; present to CEO & technology leadership.
 - **Jio Financial Services Ltd** (Nov 2023 – Mar 2025, Mumbai) — Lead – Brand & Marketing Platforms: Managed INR 250M platform & INR 30M marketing yearly budgets (~AED 11.2M total). Set up the group web platform & MarTech foundation across product, engineering, and compliance. Connected CDP/CRM attribution journeys and led the AI platform vendor evaluation.
 - **Jio Insurance Broking Ltd** (Sep 2022 – Oct 2023, India) — AGM – Digital Growth & Marketing Automation: Built an automated multi-stage remarketing funnel that increased insurance revenue by 11%. Achieved a 21% funnel conversion rate through customer segmentation and cohort analysis. Evaluated, selected, and launched marketing automation platforms with end-to-end ROI tracking.
 - **HDFC Bank** (Mar 2021 – Sep 2022, Mumbai) — Senior Manager – Digital Acquisition: Scaled digital savings account opening from 0 to 15,000 accounts/mo, building an INR 6B (~AED 240M) portfolio. Improved onboarding conversion by 10% and portfolio revenue by 12%; cut customer attrition by 4%. Led 9 team members & agency partners; directed Adobe Analytics, CleverTap & Google Analytics integrations.
@@ -39,8 +39,8 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 - **Cloud, Delivery & Scale:** Google Cloud Run, Firestore, Azure DevOps (ADO), 1,600+ Domain Governance, Budget & P&L Ownership, UAT, BRD & Vendor Ops
 
 ## Executive FAQ
-- **What roles and locations is Shikhar Singh targeting in the UAE and India?**
-  Targeting Head of AI Transformation & Automation and Head of MarTech & Digital Growth roles. Based in Mumbai, India, and open to relocating to Dubai or Abu Dhabi, UAE (GCC / DIFC) with a 30-day notice period.
+- **What roles and leadership scope is Shikhar Singh focused on?**
+  AI Transformation & Automation and MarTech & Digital Growth leadership roles. Based in Mumbai, India, with 14+ years across BFSI and enterprise digital platforms.
 - **What production AI & automation systems has he shipped?**
   Designed and built 9 CTO-sponsored production AI and automation solutions at Jio Financial Services — including a Vertex AI / Gemini task agent used daily by 100+ staff, a generative AI purchase-request workflow saving 4,800+ hours/year (~2.5 FTEs), a regulatory complaints platform with SSO/RBAC/audit trails, and automated HR filing saving ~3,300 hours.
 - **What BFSI, fintech, and MarTech scale has he managed?**
@@ -55,13 +55,13 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 - **04. Everything is audit-logged:** Every step lands in a log, so any number or action can be traced back to its source.
 
 ## Projects (12)
-- [BRN Generation Service](https://shikharsingh87.github.io/projects/brn/) (Live · Veere automations): Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.
-- [Veere InvoiceReader](https://shikharsingh87.github.io/projects/invoice/) (Designed · Veere automations): Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
-- [Spreadsheet AI Bot](https://shikharsingh87.github.io/projects/sheetbot/) (Live · Veere automations): Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
-- [Digital Business Card System](https://shikharsingh87.github.io/projects/bizcard/) (Live · Veere automations): An email request becomes a live personal card page, reachable by tapping an NFC sticker.
+- [BRN Generation Service](https://shikharsingh87.github.io/projects/brn/) (Live · Applied AI automations): Turns a vendor email thread into an approved, filed purchase request PDF without anyone retyping a line.
+- [AI Invoice Reader](https://shikharsingh87.github.io/projects/invoice/) (Designed · Applied AI automations): Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
+- [Spreadsheet AI Bot](https://shikharsingh87.github.io/projects/sheetbot/) (Live · Applied AI automations): Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
+- [Digital Business Card System](https://shikharsingh87.github.io/projects/bizcard/) (Live · Applied AI automations): An email request becomes a live personal card page, reachable by tapping an NFC sticker.
 - [Payment Command Center](https://shikharsingh87.github.io/projects/paycc/) (Live · Data and operations platforms): One dashboard that shows where every purchase request, order, bill and payment stands, and who is holding it up.
-- [Domain Monitoring Platform](https://shikharsingh87.github.io/projects/domains/) (Designed · Data and operations platforms): One view of DNS records, security posture and renewals across roughly sixteen hundred domains.
-- [Investor Complaint Automation](https://shikharsingh87.github.io/projects/complaints/) (Designed · Data and operations platforms): Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.
+- [Domain Monitoring Platform](https://shikharsingh87.github.io/projects/domains/) (Live · Data and operations platforms): One view of DNS records, security posture and renewals across roughly sixteen hundred domains.
+- [Investor Complaint Automation](https://shikharsingh87.github.io/projects/complaints/) (Live · Data and operations platforms): Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.
 - [BENPOS File Ingestion Pipeline](https://shikharsingh87.github.io/projects/benpos/) (Live · Data and operations platforms): Very large registry files arrive in Drive on their own, without anyone downloading and re-uploading them.
 - [Site Integrity and SEO Monitoring Bot](https://shikharsingh87.github.io/projects/siteint/) (Designed · Builder tools): Catches silent breakages on a production financial website before customers do.
 - [Automated App Build Testing Platform](https://shikharsingh87.github.io/projects/buildtest/) (Designed · Builder tools): Paste a build link, pick what to test, and get a report, without needing access to every partner platform.
@@ -77,20 +77,20 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 
 ### 1. BRN Generation Service (Live)
 - **URL:** https://shikharsingh87.github.io/projects/brn/
-- **Category:** Veere automations
+- **Category:** Applied AI automations
 - **Tags:** Email-triggered, Gemini-powered
-- **Outcome:** Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.
-- **Problem:** Raising a goods receipt note meant reading long email threads and PDFs, copying vendor and line-item details into a template, chasing an approver, and saving the result by hand. It was slow, error-prone, and hard to audit.
+- **Outcome:** Turns a vendor email thread into an approved, filed purchase request PDF without anyone retyping a line.
+- **Problem:** Raising a purchase request meant reading long email threads and PDFs, copying vendor and line-item details into a template, chasing an approver, and saving the result by hand. It was slow, error-prone, and hard to audit.
 - **Solution:** A serverless workflow that starts from a forwarded email and ends with a filed, approved PDF.
 - **Capabilities:** Reads whole threads and attached PDFs, with OCR for scanned files | Extracts vendor and line items into structured data | Generates an HTML draft preview before anything is final | Runs a maker-checker approval loop | Saves the final PDF to the requester's own Drive workspace
 - **Stack:** Gmail labels + Apps Script (Ingestion and orchestration of the whole flow); Vertex AI, Gemini 2.5 Flash (Extracts structured data from messy threads and documents); OCR (Reads scanned PDFs so image-only files are not a dead end); Google Sheets (Data store and audit log, at user and admin level); Google Drive (Stores each requester's final PDFs in their own workspace); One service account identity (The identity the automation runs as)
-- **Business Impact:** Time saved: removes manual retyping and cuts turnaround from days to minutes | Errors avoided: details come from the source thread, not from copy and paste | Control gained: finance gets a complete audit trail
+- **Business Impact:** Time saved: removes manual retyping and cuts turnaround from 30–45 minutes to about 1 minute, across about 850 requests a month | Errors avoided: details come from the source thread, not from copy and paste | Control gained: finance gets a complete audit trail
 - **Engineering Highlights:** Maker-checker approval loop keeps a human accountable for every document | Per-user storage keeps each requester's data separated | Dual-level logging separates what a user sees from what an admin sees | Fully serverless, with no servers to maintain
 - **Skills:** LLM document extraction, OCR, Workflow orchestration, Approval design, Audit logging
 
-### 2. Veere InvoiceReader (Designed)
+### 2. AI Invoice Reader (Designed)
 - **URL:** https://shikharsingh87.github.io/projects/invoice/
-- **Category:** Veere automations
+- **Category:** Applied AI automations
 - **Tags:** Email-triggered, Gemini-powered
 - **Outcome:** Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.
 - **Problem:** The admin team received invoices by email as PDFs of every quality, then keyed the fields into trackers by hand.
@@ -103,7 +103,7 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 
 ### 3. Spreadsheet AI Bot (Live)
 - **URL:** https://shikharsingh87.github.io/projects/sheetbot/
-- **Category:** Veere automations
+- **Category:** Applied AI automations
 - **Tags:** Chat bots, Gemini-powered
 - **Outcome:** Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.
 - **Problem:** Teams needed quick calculations and cleanups on sheets but did not want to write formulas, and nobody trusts a tool that overwrites their data.
@@ -116,7 +116,7 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 
 ### 4. Digital Business Card System (Live)
 - **URL:** https://shikharsingh87.github.io/projects/bizcard/
-- **Category:** Veere automations
+- **Category:** Applied AI automations
 - **Tags:** Email-triggered, Pipelines
 - **Outcome:** An email request becomes a live personal card page, reachable by tapping an NFC sticker.
 - **Problem:** Giving everyone in an organisation a consistent, branded digital card would normally mean design work for each person.
@@ -140,7 +140,7 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 - **Engineering Highlights:** A one-big-table design makes a messy multi-source join queryable | Raw data sits only on a bot account, for privacy | Timezone handling is explicit | Linking rules never guess from ID prefixes, after a real mislabelling lesson
 - **Skills:** Data modelling, ETL, Dashboards, Data privacy, Debugging at scale
 
-### 6. Domain Monitoring Platform (Designed)
+### 6. Domain Monitoring Platform (Live)
 - **URL:** https://shikharsingh87.github.io/projects/domains/
 - **Category:** Data and operations platforms
 - **Tags:** Dashboards, Monitoring
@@ -153,7 +153,7 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 - **Engineering Highlights:** Unifies sources that have no clean integration | Uses role-based access instead of a BI tool, so sensitive data stays controlled | Supports external collaborators safely
 - **Skills:** API integration, Access control, Data consolidation, Vendor-friendly design
 
-### 7. Investor Complaint Automation (Designed)
+### 7. Investor Complaint Automation (Live)
 - **URL:** https://shikharsingh87.github.io/projects/complaints/
 - **Category:** Data and operations platforms
 - **Tags:** Pipelines, Dashboards

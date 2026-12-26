@@ -11,7 +11,7 @@ const FOLDERS = [
     bullets: [
       '35+ person web team · 500K–1M monthly visits & 1,600+ domains',
       '9 CTO-sponsored production AI systems (4,800+ hrs/yr saved)',
-      '14+ yrs BFSI & MarTech · Mumbai (Open to Dubai / Abu Dhabi)',
+      '14+ yrs BFSI & MarTech · Mumbai, India',
     ],
   },
   {

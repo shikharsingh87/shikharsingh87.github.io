@@ -9,7 +9,7 @@ import { SITE } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.fullName} | AI Transformation & MarTech Lead — Dubai, UAE & Mumbai`,
+    default: `${SITE.fullName} | AI Transformation and MarTech Leader | Mumbai`,
     template: `%s | ${SITE.fullName}`,
   },
   description: SITE.description,
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   creator: SITE.fullName,
   keywords: [
     'Shikhar Singh',
-    'Head of AI Transformation Dubai',
-    'Head of MarTech Dubai',
-    'AI Transformation Lead UAE',
-    'Digital Growth Leader Abu Dhabi',
-    'Fintech Platform Lead Dubai',
+    'AI Transformation Leader',
+    'MarTech Leader',
+    'Digital Growth Leader',
+    'Fintech Platform Lead',
+    'Mumbai',
     'Applied AI',
     'Digital Automation',
     'Jio Financial Services',

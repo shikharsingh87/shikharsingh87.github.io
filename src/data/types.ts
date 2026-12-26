@@ -8,7 +8,7 @@ export type Tag =
   | 'Monitoring'
   | 'Gemini-powered';
 
-export type SectionName = 'Veere automations' | 'Data and operations platforms' | 'Builder tools';
+export type SectionName = 'Applied AI automations' | 'Data and operations platforms' | 'Builder tools';
 
 export type IconName =
   | 'mail' | 'tag' | 'brain' | 'eye' | 'check' | 'file' | 'list' | 'db' | 'chat' | 'globe'

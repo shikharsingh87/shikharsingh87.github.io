@@ -31,8 +31,6 @@ export default function Home() {
         email: `mailto:${SITE.email}`,
         url: `${SITE.url}/`,
         workLocation: [
-          { '@type': 'City', name: 'Dubai, UAE' },
-          { '@type': 'City', name: 'Abu Dhabi, UAE' },
           { '@type': 'City', name: 'Mumbai, India' },
         ],
         sameAs: [SITE.linkedin, SITE.github],
@@ -257,13 +255,20 @@ export default function Home() {
             <div>
               <div className="text-lg font-semibold text-white">{SITE.fullName}</div>
               <p className="mt-1 text-xs text-zinc-400">
-                {SITE.location} · Open to Dubai &amp; senior leadership roles.
+                {SITE.location} · Senior AI &amp; MarTech leadership.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
+              <TrackedAnchor
+                href={`mailto:${SITE.email}`}
+                event={{ event: 'cta_click', target: 'email', location: 'footer', destination: `mailto:${SITE.email}` }}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2 text-xs font-semibold text-obsidian transition-opacity hover:opacity-95"
+              >
+                {SITE.email}
+              </TrackedAnchor>
               <CopyEmailButton
                 location="footer"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-amberAccent to-amberDeep px-4 py-2 text-xs font-semibold text-obsidian transition-opacity hover:opacity-95"
+                className="glass-surface inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs text-zinc-200 transition-colors hover:text-amberAccent"
               />
               <TrackedAnchor
                 href={SITE.linkedin}

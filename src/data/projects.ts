@@ -6,10 +6,10 @@ export const projects: Project[] = [
   {
     "slug": "brn",
     "title": "BRN Generation Service",
-    "section": "Veere automations",
+    "section": "Applied AI automations",
     "status": "Live",
-    "outcome": "Turns a vendor email thread into an approved, filed receipt note PDF without anyone retyping a line.",
-    "problem": "Raising a goods receipt note meant reading long email threads and PDFs, copying vendor and line-item details into a template, chasing an approver, and saving the result by hand. It was slow, error-prone, and hard to audit.",
+    "outcome": "Turns a vendor email thread into an approved, filed purchase request PDF without anyone retyping a line.",
+    "problem": "Raising a purchase request meant reading long email threads and PDFs, copying vendor and line-item details into a template, chasing an approver, and saving the result by hand. It was slow, error-prone, and hard to audit.",
     "built": "A serverless workflow that starts from a forwarded email and ends with a filed, approved PDF.",
     "capabilities": [
       "Reads whole threads and attached PDFs, with OCR for scanned files",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
       }
     ],
     "businessImpact": [
-      "Time saved: removes manual retyping and cuts turnaround from days to minutes",
+      "Time saved: removes manual retyping and cuts turnaround from 30–45 minutes to about 1 minute, across about 850 requests a month",
       "Errors avoided: details come from the source thread, not from copy and paste",
       "Control gained: finance gets a complete audit trail"
     ],
@@ -170,8 +170,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "invoice",
-    "title": "Veere InvoiceReader",
-    "section": "Veere automations",
+    "title": "AI Invoice Reader",
+    "section": "Applied AI automations",
     "status": "Designed",
     "outcome": "Reads invoice PDFs from a shared inbox and turns them into clean, reviewable rows with GST fields captured.",
     "problem": "The admin team received invoices by email as PDFs of every quality, then keyed the fields into trackers by hand.",
@@ -332,7 +332,7 @@ export const projects: Project[] = [
   {
     "slug": "sheetbot",
     "title": "Spreadsheet AI Bot",
-    "section": "Veere automations",
+    "section": "Applied AI automations",
     "status": "Live",
     "outcome": "Type a plain-English instruction in Google Chat and get calculated columns added to your sheet, safely.",
     "problem": "Teams needed quick calculations and cleanups on sheets but did not want to write formulas, and nobody trusts a tool that overwrites their data.",
@@ -487,7 +487,7 @@ export const projects: Project[] = [
   {
     "slug": "bizcard",
     "title": "Digital Business Card System",
-    "section": "Veere automations",
+    "section": "Applied AI automations",
     "status": "Live",
     "outcome": "An email request becomes a live personal card page, reachable by tapping an NFC sticker.",
     "problem": "Giving everyone in an organisation a consistent, branded digital card would normally mean design work for each person.",
@@ -787,7 +787,7 @@ export const projects: Project[] = [
     "slug": "domains",
     "title": "Domain Monitoring Platform",
     "section": "Data and operations platforms",
-    "status": "Designed",
+    "status": "Live",
     "outcome": "One view of DNS records, security posture and renewals across roughly sixteen hundred domains.",
     "problem": "Domain information was split across a registrar, a security monitoring vendor and a renewals partner, with no API or scheduled export from two of them, only manual CSVs.",
     "built": "A role-based Google Cloud web app that merges registrar and vendor data and flags security gaps and upcoming renewals.",
@@ -918,7 +918,7 @@ export const projects: Project[] = [
     "slug": "complaints",
     "title": "Investor Complaint Automation",
     "section": "Data and operations platforms",
-    "status": "Designed",
+    "status": "Live",
     "outcome": "Replaces a manual spreadsheet-and-email routine for handling investor complaints with a tracked, deadline-aware workflow.",
     "problem": "Complaints were tracked in Excel, forwarded by email to a servicing partner, and monitored by hand for due dates, with real regulatory consequences for a miss.",
     "built": "A deadline-aware workflow with a team dashboard and scoped access for the servicing partner. This entry is kept deliberately high level.",

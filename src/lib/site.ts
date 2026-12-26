@@ -10,15 +10,15 @@ export const SITE = {
   github: 'https://github.com/shikharsingh87',
   headline: 'Shikhar Singh — Turning complex fintech ops into shipped AI & web systems.',
   subtitle:
-    '14+ years leading digital platforms, MarTech growth, and 9 CTO-sponsored production AI systems across Jio Financial Services, HDFC Bank, ICICI Bank & Ogilvy. Open to Dubai & Abu Dhabi, UAE (30-day notice).',
+    '14+ years leading digital platforms, MarTech growth, and 9 CTO-sponsored production AI systems across Jio Financial Services, HDFC Bank, ICICI Bank & Ogilvy.',
   description:
-    'Shikhar Singh — AI Transformation & MarTech Lead (14+ yrs BFSI). 9 production AI systems, 500K–1M visits/mo, 1,600+ domains. Open to Dubai, UAE.',
+    'Shikhar Singh — AI Transformation & MarTech Leader in Mumbai (14+ yrs BFSI). 9 production AI systems, 500K–1M visits/mo, 1,600+ domains.',
   confidentiality: 'Details generalised where needed to protect confidential company data.',
   aboutPrimary:
     'AI transformation, MarTech, and digital platform leader with 14+ years across Jio Financial Services, HDFC Bank, ICICI Bank, and Ogilvy. I own both sides of digital growth: the campaign P&L and the web platforms, telemetry, and 9 production AI systems behind it — leading a 35+ person team and presenting directly to CEO and CTO leadership.',
   aboutSecondary:
-    'MBA (Marketing, University of Mumbai) · BMS · Based in Mumbai, India — open to relocating to Dubai or Abu Dhabi, UAE (30-day notice).',
-  location: 'Mumbai, India · Open to Dubai / Abu Dhabi, UAE',
+    'MBA (Marketing, University of Mumbai) · BMS · Based in Mumbai, India.',
+  location: 'Mumbai, India',
 };
 
 export const IMPACT_METRICS = [
@@ -54,7 +54,7 @@ export const EXPERIENCE = [
     company: 'Jio Finance Platform & Service Ltd',
     role: 'Platform Lead – Digital Platforms, Applied AI & MarTech',
     bullets: [
-      'Lead 35+ website team (8 direct reports + partners); scaled jiofinance.in & jfs.in to 500K–1M visits/mo & 5K–10K leads/mo (+25% QoQ).',
+      'Lead 35+ website team (8 direct reports + partners); scaled jiofinance.in & jfs.in to 500K–1M visits/mo & 5K–10K leads/mo (up to 25% quarter on quarter).',
       'Built 9 CTO-sponsored production AI solutions: purchase request AI (4,800+ hrs/yr saved), Vertex AI task agent (100+ users), & HR filing (3,300 hrs saved).',
       'Own channel P&L, server-side GA4, brief-to-Figma AI, 1,600+ domains, SSL/email security; present to CEO & technology leadership.',
     ],
@@ -167,8 +167,8 @@ export const TOOLKIT = [
 
 export const RECRUITER_FAQS = [
   {
-    q: 'What roles and locations is Shikhar Singh targeting in the UAE and India?',
-    a: 'Targeting Head of AI Transformation & Automation and Head of MarTech & Digital Growth roles. Based in Mumbai, India, and open to relocating to Dubai or Abu Dhabi, UAE (GCC / DIFC) with a 30-day notice period.',
+    q: 'What roles and leadership scope is Shikhar Singh focused on?',
+    a: 'AI Transformation & Automation and MarTech & Digital Growth leadership roles. Based in Mumbai, India, with 14+ years across BFSI and enterprise digital platforms.',
   },
   {
     q: 'What production AI & automation systems has he shipped?',
@@ -185,7 +185,7 @@ export const RECRUITER_FAQS = [
 ];
 
 export const SECTIONS: SectionName[] = [
-  'Veere automations',
+  'Applied AI automations',
   'Data and operations platforms',
   'Builder tools',
 ];
