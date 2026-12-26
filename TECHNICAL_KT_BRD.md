@@ -4,6 +4,7 @@
 **Mirror / Secondary URL:** `https://shikhars.mooo.com/`  
 **Firebase Default URL:** `https://shikhar-ai-portfolio.web.app/`  
 **Repository:** `https://github.com/shikharsingh87/shikharsingh87.github.io` (Public, `main` branch)  
+**Last Updated:** 2026-12-26 (Post-alignment & Bing SEO verification)  
 
 ---
 
@@ -85,10 +86,10 @@ Both records **must remain active**:
 - `/llms.txt` & `/llms-full.txt`
 - `/opengraph-image`
 
-### Search Engine & AI Search Actions (Operational Checklist)
-1. **Google Search Console:** Verify `https://shikharsingh87.github.io/` (via HTML file in `public/` or `<meta>` tag in `layout.tsx`) and submit `https://shikharsingh87.github.io/sitemap.xml`. Do **not** submit `mooo.com`'s sitemap separately.
-2. **Bing Webmaster Tools (feeds ChatGPT Search / Copilot):** Verify `https://shikharsingh87.github.io/` and submit the same `sitemap.xml` (enable IndexNow if desired).
-3. **Entity Consistency:** Keep `Shikhar Singh`, `Website manager and digital automation engineer, JioFinance`, `https://shikharsingh87.github.io/`, and `https://www.linkedin.com/in/shikharsingh87/` aligned across the portfolio, GitHub profile (`github.com/shikharsingh87`), and LinkedIn Featured/Contact sections.
+### Search Engine & AI Search Status & Checklist
+1. **Google Search Console:** Verified `https://shikharsingh87.github.io/`, submitted `https://shikharsingh87.github.io/sitemap.xml`, and requested indexing. Do **not** submit `mooo.com`'s sitemap separately.
+2. **Bing Webmaster Tools (feeds ChatGPT Search / Copilot):** Verified `https://shikharsingh87.github.io/`, submitted `https://shikharsingh87.github.io/sitemap.xml` (`Success`, 13 URLs), Live URL test passed (`URL can be indexed by Bing`, `No SEO/GEO issues found` after tightening meta description to 140 chars), and `Request indexing` submitted.
+3. **Entity & Privacy Consistency:** Keep `Shikhar Singh`, `AI Transformation and MarTech Leader`, `Mumbai, India`, `shikhar.singh87@gmail.com` (visible `mailto:` + `Copy Email` in footer), `https://shikharsingh87.github.io/`, and `https://www.linkedin.com/in/shikharsingh87/` aligned across the portfolio, GitHub profile (`github.com/shikharsingh87`), and LinkedIn. Keep relocation/30-day notice wording strictly in CVs, job portals, and LinkedIn Recruiter-only settings—never on the public site.
 
 ---
 
@@ -97,7 +98,7 @@ Both records **must remain active**:
 ### 5.1 Identifiers & Container Details
 - **GTM Account:** `Shikhar Portfolio` (Account ID: `6440527667`)
 - **GTM Container:** `shikharsingh87.github.io` (Container ID: `329469260`, Public ID: **`GTM-NP8ZQSJH`**)
-- **Live GTM Version:** **Version 2 — `GA4 + Portfolio Events`**
+- **Live GTM Version:** **Version 3** (see [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md) for the full variable, trigger, and event taxonomy)
 - **GA4 Account:** `Shikhar Portfolio` (Account ID: `421919839`)
 - **GA4 Property:** `Shikhar AI Portfolio` (Property ID: `571535061`)
 - **GA4 Web Data Stream:** `Shikhar AI Portfolio` (Stream ID: `16621498356`, Measurement ID: **`G-MKCZ3HC0RB`**)

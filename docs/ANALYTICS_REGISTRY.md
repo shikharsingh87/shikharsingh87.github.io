@@ -44,7 +44,7 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
 | `dlv - site_host` | `site_host` | Exact hostname (`shikharsingh87.github.io` vs `shikhars.mooo.com`) |
 | `dlv - slug` | `slug` | Project route slug |
 | `dlv - title` | `title` | Project title |
-| `dlv - section` | `section` | Project section (`Veere automations`, etc.) |
+| `dlv - section` | `section` | Project section (`Applied AI automations`, etc.) |
 | `dlv - status` | `status` | `Live` \| `Built` \| `Designed` |
 | `dlv - tag` | `tag` | Selected filter tag (`All`, `Gemini-powered`, etc.) |
 | `dlv - target` | `target` | CTA identifier (`explore_selected_work`, `linkedin`, `github`, etc.) |
@@ -84,7 +84,7 @@ All `10` Event-scoped custom dimensions registered under **Admin → Data displa
 | Event Name | Source Component(s) | Required Parameters |
 | :--- | :--- | :--- |
 | `nav_click` | `SiteNav.tsx` | `label`, `destination`, `menu` |
-| `cta_click` | `DossierCard.tsx`, `ImpactStrip.tsx`, `page.tsx` | `target`, `location`, `destination?` |
+| `cta_click` | `DossierCard.tsx`, `ImpactStrip.tsx`, `page.tsx` | `target` (`email`, `linkedin`, `github`, `view_work`, etc.), `location`, `destination?` |
 | `copy_email_click` | `CopyEmailButton.tsx` | `location` (`footer`) |
 | `press_link_click` | `page.tsx` | `label`, `destination` |
 | `project_card_click` | `WorkGrid.tsx` | `slug`, `title`, `section`, `status`, `position` |
