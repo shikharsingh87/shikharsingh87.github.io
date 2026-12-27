@@ -4,7 +4,7 @@
 **Mirror URL:** [https://shikhars.mooo.com/](https://shikhars.mooo.com/)  
 **LinkedIn:** [linkedin.com/in/shikharsingh87](https://www.linkedin.com/in/shikharsingh87/)  
 **Email:** `shikhar.singh87@gmail.com`  
-**Location:** Mumbai, India — **Open to relocating to Dubai or Abu Dhabi, UAE** (`30-day notice`)  
+**Location:** Mumbai, India  
 
 ---
 
@@ -12,7 +12,7 @@
 AI transformation, MarTech, and digital platform leader with **14+ years** in regulated BFSI & fintech across **Jio Financial Services**, **HDFC Bank**, **ICICI Bank**, and **Ogilvy (WPP)**.
 - **Target Roles:** Head of AI Transformation & Automation · Head of MarTech & Digital Growth
 - **Team & Leadership:** Lead a **35+ person** website & platform team (8 direct reports + partner teams); present directly to CEO and CTO leadership.
-- **Scale & P&L:** Built `jiofinance.in` & `jfs.in` to **500K–1M monthly visits** and **5K–10K monthly leads** (+25% QoQ); governed **1,600+ domains**; managed **INR 250M + 30M (~AED 11.2M)** yearly budgets; scaled HDFC digital savings to **15,000 accounts/mo (INR 6B / ~AED 240M)**; automated campaigns reaching **40M customers/mo**.
+- **Scale & P&L:** Built `jiofinance.in` & `jfs.in` to **500K–1M monthly visits** and **5K–10K monthly leads** (up to 25% quarter on quarter); governed **1,600+ domains**; managed **INR 250M + 30M** yearly budgets; scaled HDFC digital savings to **15,000 accounts/mo (INR 6B)**; automated campaigns reaching **40M customers/mo**.
 - **Production AI:** Built **9 CTO-sponsored production AI & automation systems** (4,800+ hrs/yr saved on purchase requests, 100+ daily task agent users, 3,300 hrs saved on HR migration, audit-ready with RBAC/SSO/Audit Trails).
 
 ---
