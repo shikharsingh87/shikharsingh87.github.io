@@ -10,11 +10,12 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
 | :--- | :--- | :--- |
 | **GTM Account** | `Shikhar Portfolio` | `6440527667` |
 | **GTM Container** | `shikharsingh87.github.io` | Container ID: `329469260` · Public ID: **`GTM-NP8ZQSJH`** |
-| **GTM Published Version** | `Version 3` — `Portfolio 2026 - Full Click & Scroll Tracking` | Live on both `github.io` and `mooo.com` |
+| **GTM Published Version** | `Version 4` — `Portfolio 2026 - Section Time Tracking` | Live on both `github.io` and `mooo.com` |
 | **GA4 Account** | `Shikhar Portfolio` | `421919839` |
 | **GA4 Property** | `Shikhar AI Portfolio` | Property ID: `571535061` (Time zone: India) |
 | **GA4 Web Stream** | `Shikhar AI Portfolio` | Stream ID: `16621498356` · Measurement ID: **`G-MKCZ3HC0RB`** |
-| **GA4 Saved Exploration** | `Platform Comparison — GitHub vs mooo.com` | `Explore` → Rows: `site_platform`, Columns: `Event name`, Values: `Active users`, `Event count`, `Views` |
+| **GA4 Saved Explorations** | `Platform Comparison — GitHub vs mooo.com` & `Portfolio Funnel & Traffic Command Center` | 4-tab command center (`Traffic & Platforms`, `Page Behavior & Time`, `Recruiter Funnel`, `Section Attention`) |
+| **Looker Studio Report** | `Shikhar Portfolio — Traffic, Page Behavior & Funnel` | `https://datastudio.google.com/reporting/7a70f8cf-fd93-432d-a7c5-f4a54e6ab052/page/YP5FG` |
 
 ---
 
@@ -28,13 +29,13 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
    - Measurement ID: `G-MKCZ3HC0RB`
    - Event Name: `{{Event}}`
    - Trigger: `CE - Portfolio Events`
-   - Mapped Event Parameters (`20` User-Defined Data Layer Variables):
-     `site_platform`, `site_host`, `slug`, `title`, `section`, `status`, `tag`, `target`, `location`, `theme`, `direction`, `result_count`, `query_length`, `label`, `menu`, `destination`, `percent`, `page_path`, `section_id`, `action`.
+   - Mapped Event Parameters (`21` User-Defined Data Layer Variables):
+     `site_platform`, `site_host`, `slug`, `title`, `section`, `status`, `tag`, `target`, `location`, `theme`, `direction`, `result_count`, `query_length`, `label`, `menu`, `destination`, `percent`, `page_path`, `section_id`, `action`, `duration_sec`.
 
 ### 2.2 Trigger
 - **`CE - Portfolio Events`** (`Custom Event`, **Use regex matching** enabled):
   ```regex
-  ^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|dossier_interact)$
+  ^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact)$
   ```
 
 ### 2.3 User-Defined Data Layer Variables (`dlv - <name>`)
@@ -59,7 +60,8 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
 | `dlv - percent` | `percent` | Scroll depth milestone (`25`, `50`, `75`, `90`, `100`) |
 | `dlv - page_path` | `page_path` | Route path where scroll/section fired |
 | `dlv - section_id` | `section_id` | Section ID viewed (`home`, `press`, `work`, `certifications`, `experience`, `about`, `toolkit`, `contact`) |
-| `dlv - action` | `action` | Interaction type (`hover` \| `cta`) |
+| `dlv - action` | `action` | Interaction type (`hover` \| `cta` \| `folder_click`) |
+| `dlv - duration_sec` | `duration_sec` | Active visible seconds spent in a section (`section_engage`) |
 
 ---
 
@@ -77,6 +79,9 @@ All `10` Event-scoped custom dimensions registered under **Admin → Data displa
 9. `section_id`
 10. `action`
 
+**Event-scoped Custom Metric:**
+1. **`Section Duration`** (`duration_sec`, Unit: `Seconds`) — measures active time spent per `section_id` via `section_engage`.
+
 ---
 
 ## 4. App Event Taxonomy (`src/lib/analytics.ts`)
@@ -93,6 +98,7 @@ All `10` Event-scoped custom dimensions registered under **Admin → Data displa
 | `project_nav_click` | `projects/[slug]/page.tsx` | `direction`, `from_slug`, `to_slug` |
 | `scroll_depth` | `ScrollTracker.tsx` | `percent` (`25/50/75/90/100`), `page_path` |
 | `section_view` | `ScrollTracker.tsx` | `section_id`, `page_path` |
+| `section_engage` | `ScrollTracker.tsx` | `section_id`, `page_path`, `duration_sec` |
 | `dossier_interact` | `DossierCard.tsx` | `action` (`hover` \| `cta` \| `folder_click`), `destination?` |
 
 *Note:* Every event automatically includes `site_platform` and `site_host` via `pushEvent()`. Append `?debug_gtm=1` to any URL to print `[GTM dataLayer]` payloads in DevTools Console.

@@ -98,7 +98,7 @@ Both records **must remain active**:
 ### 5.1 Identifiers & Container Details
 - **GTM Account:** `Shikhar Portfolio` (Account ID: `6440527667`)
 - **GTM Container:** `shikharsingh87.github.io` (Container ID: `329469260`, Public ID: **`GTM-NP8ZQSJH`**)
-- **Live GTM Version:** **Version 3** (see [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md) for the full variable, trigger, and event taxonomy)
+- **Live GTM Version:** **Version 4 — `Portfolio 2026 - Section Time Tracking`** (see [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md) for the full variable, trigger, and event taxonomy)
 - **GA4 Account:** `Shikhar Portfolio` (Account ID: `421919839`)
 - **GA4 Property:** `Shikhar AI Portfolio` (Property ID: `571535061`)
 - **GA4 Web Data Stream:** `Shikhar AI Portfolio` (Stream ID: `16621498356`, Measurement ID: **`G-MKCZ3HC0RB`**)
@@ -120,34 +120,22 @@ Every page load and every `pushEvent()` call in `src/lib/analytics.ts` inspects 
    - Measurement ID: `G-MKCZ3HC0RB`
    - Event Name: `{{Event}}`
    - Trigger: **`CE - Portfolio Events`** (`Custom Event`, regex enabled):
-     `^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|theme_toggle)$`
-   - Event Parameters mapped to 15 User-Defined Data Layer Variables (`dlv - <name>`):
-     `site_platform`, `site_host`, `slug`, `title`, `section`, `status`, `tag`, `target`, `location`, `theme`, `direction`, `result_count`, `query_length`, `label`, `menu`.
+     `^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact)$`
+   - Event Parameters mapped to `21` User-Defined Data Layer Variables (`dlv - <name>`), including `duration_sec`, `section_id`, `page_path`, `percent`, `action`, `destination`, `site_platform`, and `site_host`.
 
 ### 5.4 Tracked Custom Events (Privacy-Safe, No PII)
+See [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md#4-app-event-taxonomy-srclibanalyticsts) for the complete 12-event taxonomy (`nav_click`, `cta_click`, `copy_email_click`, `press_link_click`, `project_card_click`, `filter_select`, `project_search`, `project_nav_click`, `scroll_depth`, `section_view`, `section_engage`, `dossier_interact`).
 
-| Event Name | Triggered When | Key Parameters |
-| :--- | :--- | :--- |
-| `nav_click` | Header or mobile menu link clicked | `label`, `destination`, `menu` (`desktop` \| `mobile` \| `project_back`), `site_platform`, `site_host` |
-| `cta_click` | Hero or footer CTA clicked | `target` (`explore_projects` \| `contact_hero` \| `email` \| `linkedin`), `location` (`hero` \| `footer`), `site_platform`, `site_host` |
-| `project_card_click` | Project card clicked in `WorkGrid` | `slug`, `title`, `section`, `status`, `position` (1–12), `site_platform`, `site_host` |
-| `filter_select` | Filter pill clicked in `WorkGrid` | `tag`, `result_count`, `site_platform`, `site_host` |
-| `project_search` | Debounced (`600ms`) search input | `query_length`, `result_count` *(no raw text)*, `site_platform`, `site_host` |
-| `project_nav_click` | Previous / Next project card clicked | `direction` (`prev` \| `next`), `from_slug`, `to_slug`, `site_platform`, `site_host` |
-| `theme_toggle` | Dark/light theme toggle clicked | `theme` (`dark` \| `light`), `site_platform`, `site_host` |
-
-### 5.5 How to Monitor in GA4 (`analytics.google.com`)
-1. **Event-Scoped Custom Dimensions** *(already created under Admin → Data display → Custom definitions)*:
-   `site_platform`, `site_host`, `slug`, `tag`, `target`, `location`.
-2. **Saved Comparison Exploration:**
-   - **Name:** `Platform Comparison — GitHub vs mooo.com`
-   - **Location:** **Explore** (`Platform Comparison — GitHub vs mooo.com`)
-   - **Setup:** Rows = `site_platform` (or `Hostname`), Columns = `Event name`, Values = `Active users`, `Event count`, `Views` (`Sessions` also available).
-   - *Note:* Realtime updates within ~30 seconds; standard Reports and Explorations take **24–48 hours** to populate on new properties/dimensions.
-3. **Recommended Optional GA4 Enhancements:**
-   - Mark `cta_click` (`email`, `linkedin`) as **Key Events** in GA4 Admin.
-   - Create a custom **Channel Group** (`AI Search & Assistants`) matching session source regex:
-     `chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai|copilot\.microsoft\.com`
+### 5.5 How to Monitor in GA4 & Looker Studio
+1. **Event-Scoped Custom Dimensions & Metrics** *(Admin → Data display → Custom definitions)*:
+   - **10 Custom Dimensions:** `site_platform`, `site_host`, `slug`, `tag`, `target`, `location`, `destination`, `percent`, `section_id`, `action`.
+   - **1 Custom Metric:** `Section Duration` (`duration_sec`, Unit: `Seconds`).
+2. **GA4 Saved Exploration (`Portfolio Funnel & Traffic Command Center`):**
+   - **URL:** `https://analytics.google.com/analytics/web/#/analysis/a421919839p571535061/edit/KOk1gLzBSeaDZGJBmBuRVA`
+   - **4 Tabs:** `Traffic & Platforms`, `Page Behavior & Time`, `Recruiter Funnel` (5-step funnel with elapsed time + `site_platform` breakdown), and `Section Attention` (`section_id` × `Section Duration`).
+3. **Looker Studio Executive Dashboard (`Shikhar Portfolio — Traffic, Page Behavior & Funnel`):**
+   - **View URL:** `https://datastudio.google.com/reporting/7a70f8cf-fd93-432d-a7c5-f4a54e6ab052/page/YP5FG`
+   - Includes Date range & `site_platform` filters, 4 top scorecards, Traffic & Platform table, Page-Wise Behavior & Time table, and Section Attention & Time (`Section Duration`) table.
 
 ---
 
