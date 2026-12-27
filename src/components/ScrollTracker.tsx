@@ -6,7 +6,7 @@ import { pushEvent } from '@/lib/analytics';
 
 const MILESTONES: Array<25 | 50 | 75 | 90 | 100> = [25, 50, 75, 90, 100];
 
-/** Tracks scroll depth milestones (25/50/75/90/100%) and section visibility per route. */
+/** Tracks scroll depth milestones (25/50/75/90/100%), section views, and active section time. */
 export function ScrollTracker() {
   const pathname = usePathname() || '/';
 
@@ -26,6 +26,29 @@ export function ScrollTracker() {
   useEffect(() => {
     const firedDepth = new Set<number>();
     const firedSections = new Set<string>();
+    const activeStartMs = new Map<string, number>();
+
+    const flushSection = (id: string, now: number) => {
+      const started = activeStartMs.get(id);
+      if (started === undefined) return;
+      activeStartMs.delete(id);
+      const durationSec = Math.round((now - started) / 1000);
+      if (durationSec >= 1) {
+        pushEvent({
+          event: 'section_engage',
+          section_id: id,
+          page_path: pathname,
+          duration_sec: durationSec,
+        });
+      }
+    };
+
+    const flushAllSections = () => {
+      const now = performance.now();
+      for (const id of Array.from(activeStartMs.keys())) {
+        flushSection(id, now);
+      }
+    };
 
     const checkScroll = () => {
       const doc = document.documentElement;
@@ -44,16 +67,41 @@ export function ScrollTracker() {
     checkScroll();
 
     const targets = Array.from(document.querySelectorAll<HTMLElement>('section[id], footer[id], #press'));
+    const visibleIds = new Set<string>();
+
+    const handleVisibilityChange = () => {
+      const now = performance.now();
+      if (document.visibilityState === 'hidden') {
+        flushAllSections();
+      } else {
+        for (const id of visibleIds) {
+          if (!activeStartMs.has(id)) {
+            activeStartMs.set(id, now);
+          }
+        }
+      }
+    };
+
     let observer: IntersectionObserver | null = null;
     if (targets.length > 0 && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         (entries) => {
+          const now = performance.now();
           for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
             const id = entry.target.id;
-            if (id && !firedSections.has(id)) {
-              firedSections.add(id);
-              pushEvent({ event: 'section_view', section_id: id, page_path: pathname });
+            if (!id) continue;
+            if (entry.isIntersecting) {
+              visibleIds.add(id);
+              if (!firedSections.has(id)) {
+                firedSections.add(id);
+                pushEvent({ event: 'section_view', section_id: id, page_path: pathname });
+              }
+              if (document.visibilityState === 'visible' && !activeStartMs.has(id)) {
+                activeStartMs.set(id, now);
+              }
+            } else {
+              visibleIds.delete(id);
+              flushSection(id, now);
             }
           }
         },
@@ -62,9 +110,15 @@ export function ScrollTracker() {
       targets.forEach((el) => observer?.observe(el));
     }
 
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', flushAllSections);
+
     return () => {
       window.removeEventListener('scroll', checkScroll);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', flushAllSections);
       observer?.disconnect();
+      flushAllSections();
     };
   }, [pathname]);
 
