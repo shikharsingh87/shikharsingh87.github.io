@@ -42,6 +42,17 @@ export function DossierCard() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Auto-focus starting folder when arriving from AI or Impact UTM campaign
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hint = `${params.get('utm_campaign') || ''} ${params.get('focus') || ''}`.toLowerCase();
+    if (hint.includes('ai') && !hint.includes('martech')) {
+      setActive(1);
+    } else if (hint.includes('impact')) {
+      setActive(2);
+    }
+  }, []);
+
   // Auto-advance one folder forward every 4s (pauses on hover)
   useEffect(() => {
     if (paused) return;

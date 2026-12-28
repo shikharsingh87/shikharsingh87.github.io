@@ -29,6 +29,7 @@ export type AnalyticsEvent =
   | { event: 'section_view'; section_id: string; page_path: string }
   | { event: 'section_engage'; section_id: string; page_path: string; duration_sec: number }
   | { event: 'dossier_interact'; action: 'hover' | 'cta' | 'folder_click'; destination?: string }
+  | { event: 'outbound_redirect'; target: 'linkedin' | 'github'; destination: string }
   | { event: 'theme_toggle'; theme: 'dark' | 'light' };
 
 declare global {

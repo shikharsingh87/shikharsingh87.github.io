@@ -98,7 +98,7 @@ Both records **must remain active**:
 ### 5.1 Identifiers & Container Details
 - **GTM Account:** `Shikhar Portfolio` (Account ID: `6440527667`)
 - **GTM Container:** `shikharsingh87.github.io` (Container ID: `329469260`, Public ID: **`GTM-NP8ZQSJH`**)
-- **Live GTM Version:** **Version 4 — `Portfolio 2026 - Section Time Tracking`** (see [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md) for the full variable, trigger, and event taxonomy)
+- **Live GTM Version:** **Version 5 — `Portfolio 2026 - Outbound Redirect Bridges`** (see [docs/ANALYTICS_REGISTRY.md](docs/ANALYTICS_REGISTRY.md) for the full variable, trigger, and event taxonomy)
 - **GA4 Account:** `Shikhar Portfolio` (Account ID: `421919839`)
 - **GA4 Property:** `Shikhar AI Portfolio` (Property ID: `571535061`)
 - **GA4 Web Data Stream:** `Shikhar AI Portfolio` (Stream ID: `16621498356`, Measurement ID: **`G-MKCZ3HC0RB`**)
@@ -120,7 +120,8 @@ Every page load and every `pushEvent()` call in `src/lib/analytics.ts` inspects 
    - Measurement ID: `G-MKCZ3HC0RB`
    - Event Name: `{{Event}}`
    - Trigger: **`CE - Portfolio Events`** (`Custom Event`, regex enabled):
-     `^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact)$`
+     `^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact|outbound_redirect)$`
+   - Tracked `/go/linkedin/` and `/go/github/` redirect bridges (`noindex, nofollow`) attribute CV PDF & outreach clicks to LinkedIn/GitHub in GA4 before redirecting.
    - Event Parameters mapped to `21` User-Defined Data Layer Variables (`dlv - <name>`), including `duration_sec`, `section_id`, `page_path`, `percent`, `action`, `destination`, `site_platform`, and `site_host`.
 
 ### 5.4 Tracked Custom Events (Privacy-Safe, No PII)

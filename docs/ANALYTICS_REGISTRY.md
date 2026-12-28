@@ -10,7 +10,7 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
 | :--- | :--- | :--- |
 | **GTM Account** | `Shikhar Portfolio` | `6440527667` |
 | **GTM Container** | `shikharsingh87.github.io` | Container ID: `329469260` · Public ID: **`GTM-NP8ZQSJH`** |
-| **GTM Published Version** | `Version 4` — `Portfolio 2026 - Section Time Tracking` | Live on both `github.io` and `mooo.com` |
+| **GTM Published Version** | `Version 5` — `Portfolio 2026 - Outbound Redirect Bridges` | Live on both `github.io` and `mooo.com` |
 | **GA4 Account** | `Shikhar Portfolio` | `421919839` |
 | **GA4 Property** | `Shikhar AI Portfolio` | Property ID: `571535061` (Time zone: India) |
 | **GA4 Web Stream** | `Shikhar AI Portfolio` | Stream ID: `16621498356` · Measurement ID: **`G-MKCZ3HC0RB`** |
@@ -35,7 +35,7 @@ Use this document as the permanent reference for **Google Tag Manager** and **Go
 ### 2.2 Trigger
 - **`CE - Portfolio Events`** (`Custom Event`, **Use regex matching** enabled):
   ```regex
-  ^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact)$
+  ^(nav_click|cta_click|project_card_click|filter_select|project_search|project_nav_click|copy_email_click|press_link_click|scroll_depth|section_view|section_engage|dossier_interact|outbound_redirect)$
   ```
 
 ### 2.3 User-Defined Data Layer Variables (`dlv - <name>`)
@@ -100,6 +100,7 @@ All `10` Event-scoped custom dimensions registered under **Admin → Data displa
 | `section_view` | `ScrollTracker.tsx` | `section_id`, `page_path` |
 | `section_engage` | `ScrollTracker.tsx` | `section_id`, `page_path`, `duration_sec` |
 | `dossier_interact` | `DossierCard.tsx` | `action` (`hover` \| `cta` \| `folder_click`), `destination?` |
+| `outbound_redirect` | `go/[target]/GoRedirectClient.tsx` | `target` (`linkedin` \| `github`), `destination` |
 
 *Note:* Every event automatically includes `site_platform` and `site_host` via `pushEvent()`. Append `?debug_gtm=1` to any URL to print `[GTM dataLayer]` payloads in DevTools Console.
 
