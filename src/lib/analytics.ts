@@ -52,11 +52,38 @@ export function getSiteContext(): { site_platform: SitePlatform; site_host: stri
   return { site_platform: 'other', site_host: host };
 }
 
+
+function getUtmContext(): Record<string, string> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
+    const out: Record<string, string> = {};
+    let hasNew = false;
+    for (const k of keys) {
+      const v = params.get(k);
+      if (v) {
+        out[k] = v;
+        hasNew = true;
+      }
+    }
+    if (hasNew) {
+      window.sessionStorage.setItem('portfolio_utm', JSON.stringify(out));
+      return out;
+    }
+    const saved = window.sessionStorage.getItem('portfolio_utm');
+    return saved ? (JSON.parse(saved) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
 /** Push a structured event to GTM's dataLayer with platform/host context (no PII). */
 export function pushEvent(payload: AnalyticsEvent) {
   if (typeof window === 'undefined') return;
   const enriched = {
     ...getSiteContext(),
+    ...getUtmContext(),
     ...payload,
   };
   window.dataLayer = window.dataLayer || [];
