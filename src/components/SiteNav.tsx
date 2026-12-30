@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { pushEvent } from '@/lib/analytics';
 import { SITE } from '@/lib/site';
 import { TelemetryPill } from './TelemetryPill';
+import { ThemeToggle } from './ThemeToggle';
 
 const HOME_LINKS = [
   { href: '/#work', label: 'Work' },
@@ -19,8 +20,7 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
   return (
     <header className="fixed left-0 right-0 top-4 z-50 flex flex-col items-center px-4">
       <div className="flex w-full items-center justify-between gap-2 sm:justify-center">
-        {/* Spacer on mobile so centered nav stays balanced opposite TelemetryPill */}
-        <div className="w-11 shrink-0 sm:hidden" aria-hidden="true" />
+        <ThemeToggle />
 
         <nav
           aria-label="Main"

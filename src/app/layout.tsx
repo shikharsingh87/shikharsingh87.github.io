@@ -58,15 +58,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#08080A',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark scroll-smooth" data-theme="dark">
-      <body className="arch-grid relative min-h-screen selection:bg-amberAccent/30 selection:text-white">
+    <html lang="en" className="scroll-smooth" data-theme="light" suppressHydrationWarning>
+      <body className="arch-grid relative min-h-screen selection:bg-amberAccent/30 selection:text-ink">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.classList.add('dark');}else{document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+          }}
+        />
         <GtmNoScript />
         {/* Ambient warm amber directional glows */}
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
