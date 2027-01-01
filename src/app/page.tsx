@@ -50,7 +50,8 @@ export default function Home() {
         })),
         hasCredential: CERTIFICATIONS.map((cert) => ({
           '@type': 'EducationalOccupationalCredential',
-          name: cert,
+          name: `${cert.title} (${cert.issuer}, ${cert.date})`,
+          ...(cert.url ? { url: cert.url } : {}),
         })),
         knowsAbout: [
           ...TICKER,
@@ -148,24 +149,105 @@ export default function Home() {
 
         {/* 3. CERTIFICATIONS & CREDENTIALS */}
         <section id="certifications" className="border-y border-white/[0.06] bg-white/[0.01] py-10">
-          <div className="mx-auto mb-5 max-w-6xl px-5 sm:px-8">
-            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">Credentials</p>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Certifications &amp; Credentials
-            </h2>
+          <div className="mx-auto mb-5 flex max-w-6xl flex-wrap items-end justify-between gap-2 px-5 sm:px-8">
+            <div>
+              <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.2em] text-amberAccent/90">
+                Credentials · {CERTIFICATIONS.length} Certificates
+              </p>
+              <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                Certifications &amp; Credentials ({CERTIFICATIONS.length})
+              </h2>
+            </div>
+            <p className="text-xs text-zinc-400">Hover to pause · Click any verified certificate to open.</p>
           </div>
 
-          <div className="marquee-wrapper marquee-mask w-full overflow-hidden">
-            <div className="marquee-track gap-4 px-4">
-              {[...CERTIFICATIONS, ...CERTIFICATIONS].map((cert, i) => (
-                <div
-                  key={`${cert}-${i}`}
-                  className="glass-surface flex shrink-0 items-center gap-3 rounded-xl px-4 py-2.5"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-amberAccent" />
-                  <span className="whitespace-nowrap text-xs font-medium text-zinc-200">{cert}</span>
-                </div>
-              ))}
+          <div className="marquee-wrapper marquee-mask w-full overflow-hidden py-2">
+            <div className="marquee-track gap-5 px-4">
+              {[...CERTIFICATIONS, ...CERTIFICATIONS].map((cert, i) => {
+                const cardBody = (
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-3xl">
+                    {/* Top: Actual Certificate Image */}
+                    <div className="relative h-[178px] w-full overflow-hidden bg-zinc-900">
+                      {cert.image ? (
+                        <img
+                          src={cert.image}
+                          alt={`${cert.title} certificate`}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-amberAccent/20 px-4 text-center">
+                          <span className="rounded-full border border-amberAccent/40 bg-amberAccent/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-amberAccent">
+                            {cert.issuer}
+                          </span>
+                          <span className="mt-2 font-mono text-xs text-zinc-300">Issued {cert.date}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Bottom: Curved Overlapping Detail Panel (Travel-Card Style) */}
+                    <div className="glass-surface relative -mt-5 flex flex-1 flex-col justify-between rounded-t-3xl border-t border-white/15 px-5 pb-4 pt-5">
+                      <div>
+                        <h3 className="whitespace-normal text-sm font-bold leading-snug text-zinc-100">
+                          {cert.title}
+                        </h3>
+                        <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+                          <span className="h-1.5 w-1.5 rounded-full bg-amberAccent" />
+                          <span>{cert.issuer}</span>
+                          <span>·</span>
+                          <span>{cert.date}</span>
+                        </p>
+                      </div>
+
+                      <div className="mt-4 flex items-end justify-between gap-2 border-t border-white/10 pt-3">
+                        <div>
+                          <div className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+                            Credential ID
+                          </div>
+                          <div className="font-mono text-xs font-semibold text-zinc-200">
+                            {cert.credentialId || 'Verified'}
+                          </div>
+                        </div>
+                        {cert.url ? (
+                          <span className="inline-flex h-9 items-center gap-1 rounded-full bg-amberAccent px-3.5 font-mono text-[11px] font-bold text-black transition group-hover:scale-105">
+                            Verify ↗
+                          </span>
+                        ) : (
+                          <span className="inline-flex h-9 items-center rounded-full border border-white/15 px-3 font-mono text-[10px] text-zinc-400">
+                            Issued
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+
+                return cert.url ? (
+                  <TrackedAnchor
+                    key={`${cert.title}-${i}`}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    event={{
+                      event: 'cta_click',
+                      target: 'certification',
+                      location: 'certifications',
+                      label: cert.title,
+                      destination: cert.url,
+                    }}
+                    className="group glass-surface flex w-[280px] shrink-0 flex-col overflow-hidden rounded-3xl border border-white/15 shadow-lg transition hover:-translate-y-1 hover:border-amberAccent/60 sm:w-[300px]"
+                  >
+                    {cardBody}
+                  </TrackedAnchor>
+                ) : (
+                  <div
+                    key={`${cert.title}-${i}`}
+                    className="group glass-surface flex w-[280px] shrink-0 flex-col overflow-hidden rounded-3xl border border-white/15 shadow-lg sm:w-[300px]"
+                  >
+                    {cardBody}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

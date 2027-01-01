@@ -42,7 +42,7 @@ const llmsLines = [
   ...EXPERIENCE.map((e) => `- **${e.company}** (${e.period}, ${e.city}) — ${e.role}: ${e.bullets.join(' ')}`),
   '',
   '## Certifications',
-  ...CERTIFICATIONS.map((c) => `- ${c}`),
+  ...CERTIFICATIONS.map((c) => `- **${c.title}** (${c.issuer}, ${c.date})${c.url ? ` — ${c.url}` : ''}`),
   '',
   '## Toolkit',
   ...TOOLKIT.map((t) => `- **${t.title}:** ${t.items.join(', ')}`),

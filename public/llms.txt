@@ -26,12 +26,17 @@ AI transformation, MarTech, and digital platform leader with 14+ years across Ji
 - **Social Wavelength (WPP)** (Jan 2012 – Jul 2014, Mumbai) — Assistant Manager – Account Management: Managed 6 client accounts, advertising budgets, media rates, and a cross-functional team of 25.
 
 ## Certifications
-- Generative AI with Large Language Models (Coursera, 2024)
-- Applying Data Analytics in Marketing (Coursera, 2024)
-- Artificial Intelligence in Marketing (Coursera, 2023)
-- Introduction to Scrum Master Training (Coursera, 2023)
-- IAB Digital Marketing & Media Foundations (Pristine, 2017)
-- MBA, Marketing — University of Mumbai (2010–2012)
+- **Applying Data Analytics in Marketing** (Coursera, Jul 2024) — https://coursera.org/verify/C6G2MSDXMJEH
+- **Ask Questions to Make Data-Driven Decisions** (Coursera, May 2024) — https://coursera.org/verify/27MTWB64ZPBH
+- **Foundations: Data, Data, Everywhere** (Coursera, Apr 2024) — https://coursera.org/verify/9B5L9Y5VY2AV
+- **Generative AI with Large Language Models** (Coursera, Jan 2024) — https://coursera.org/verify/MGSRWG6LKZKQ
+- **Introduction to Generative AI** (Coursera, Aug 2023) — https://www.coursera.org/account/accomplishments/certificate/YNRPKWET9HGH
+- **Prompt Engineering for ChatGPT** (Coursera, Aug 2023) — https://www.coursera.org/account/accomplishments/certificate/H2MKPH39VW9Y
+- **Artificial Intelligence in Marketing** (Coursera, Apr 2023) — https://www.coursera.org/account/accomplishments/certificate/JX5KXPX59M59
+- **AI For Everyone** (Coursera, Mar 2023) — https://www.coursera.org/account/accomplishments/certificate/8YDT4QX25788
+- **Reports, Dashboards, and Customer Success in Salesforce** (Coursera, Feb 2023) — https://www.coursera.org/account/accomplishments/certificate/PQFBLDMSJHPJ
+- **Introduction to Scrum Master Training** (Coursera, Jan 2023) — https://www.coursera.org/account/accomplishments/certificate/4GEUMZUF4T5Q
+- **IAB Digital Marketing and Media Foundations Certification** (Pristine, Inc., Jun 2017)
 
 ## Toolkit
 - **AI & Automation:** Vertex AI / Gemini, Agentic AI, LLM Strategy & Governance, n8n & Make.com, Apps Script, Playwright, RBAC / SSO / Audit Trails

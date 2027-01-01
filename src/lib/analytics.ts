@@ -15,8 +15,10 @@ export type AnalyticsEvent =
         | 'faq_toggle'
         | 'linkedin'
         | 'github'
-        | 'email';
+        | 'email'
+        | 'certification';
       location: string;
+      label?: string;
       destination?: string;
     }
   | { event: 'copy_email_click'; location: 'footer' }

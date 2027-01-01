@@ -38,13 +38,101 @@ export const PRESS_LINKS = [
   { tag: '100+ Users', label: 'Vertex AI Task Agent', action: 'Case C', href: '/projects/sheetbot/' },
 ];
 
-export const CERTIFICATIONS = [
-  'Generative AI with Large Language Models (Coursera, 2024)',
-  'Applying Data Analytics in Marketing (Coursera, 2024)',
-  'Artificial Intelligence in Marketing (Coursera, 2023)',
-  'Introduction to Scrum Master Training (Coursera, 2023)',
-  'IAB Digital Marketing & Media Foundations (Pristine, 2017)',
-  'MBA, Marketing — University of Mumbai (2010–2012)',
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId?: string;
+  url?: string;
+  image?: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: 'Applying Data Analytics in Marketing',
+    issuer: 'Coursera',
+    date: 'Jul 2024',
+    credentialId: 'C6G2MSDXMJEH',
+    url: 'https://coursera.org/verify/C6G2MSDXMJEH',
+    image: '/certs/C6G2MSDXMJEH.jpg',
+  },
+  {
+    title: 'Ask Questions to Make Data-Driven Decisions',
+    issuer: 'Coursera',
+    date: 'May 2024',
+    credentialId: '27MTWB64ZPBH',
+    url: 'https://coursera.org/verify/27MTWB64ZPBH',
+    image: '/certs/27MTWB64ZPBH.jpg',
+  },
+  {
+    title: 'Foundations: Data, Data, Everywhere',
+    issuer: 'Coursera',
+    date: 'Apr 2024',
+    credentialId: '9B5L9Y5VY2AV',
+    url: 'https://coursera.org/verify/9B5L9Y5VY2AV',
+    image: '/certs/9B5L9Y5VY2AV.jpg',
+  },
+  {
+    title: 'Generative AI with Large Language Models',
+    issuer: 'Coursera',
+    date: 'Jan 2024',
+    credentialId: 'MGSRWG6LKZKQ',
+    url: 'https://coursera.org/verify/MGSRWG6LKZKQ',
+    image: '/certs/MGSRWG6LKZKQ.jpg',
+  },
+  {
+    title: 'Introduction to Generative AI',
+    issuer: 'Coursera',
+    date: 'Aug 2023',
+    credentialId: 'YNRPKWET9HGH',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/YNRPKWET9HGH',
+    image: '/certs/YNRPKWET9HGH.jpg',
+  },
+  {
+    title: 'Prompt Engineering for ChatGPT',
+    issuer: 'Coursera',
+    date: 'Aug 2023',
+    credentialId: 'H2MKPH39VW9Y',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/H2MKPH39VW9Y',
+    image: '/certs/H2MKPH39VW9Y.jpg',
+  },
+  {
+    title: 'Artificial Intelligence in Marketing',
+    issuer: 'Coursera',
+    date: 'Apr 2023',
+    credentialId: 'JX5KXPX59M59',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/JX5KXPX59M59',
+    image: '/certs/JX5KXPX59M59.jpg',
+  },
+  {
+    title: 'AI For Everyone',
+    issuer: 'Coursera',
+    date: 'Mar 2023',
+    credentialId: '8YDT4QX25788',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/8YDT4QX25788',
+    image: '/certs/8YDT4QX25788.jpg',
+  },
+  {
+    title: 'Reports, Dashboards, and Customer Success in Salesforce',
+    issuer: 'Coursera',
+    date: 'Feb 2023',
+    credentialId: 'PQFBLDMSJHPJ',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/PQFBLDMSJHPJ',
+    image: '/certs/PQFBLDMSJHPJ.jpg',
+  },
+  {
+    title: 'Introduction to Scrum Master Training',
+    issuer: 'Coursera',
+    date: 'Jan 2023',
+    credentialId: '4GEUMZUF4T5Q',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/4GEUMZUF4T5Q',
+    image: '/certs/4GEUMZUF4T5Q.jpg',
+  },
+  {
+    title: 'IAB Digital Marketing and Media Foundations Certification',
+    issuer: 'Pristine, Inc.',
+    date: 'Jun 2017',
+  },
 ];
 
 export const EXPERIENCE = [

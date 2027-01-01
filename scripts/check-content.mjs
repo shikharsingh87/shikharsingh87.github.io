@@ -37,7 +37,14 @@ for (const f of files) {
     for (const m of text.matchAll(re)) {
       // The two launch placeholders are allowed until you replace them.
       if (m[0].startsWith('[YOUR')) continue;
-      if (f === 'src/lib/site.ts' && ALLOWED.has(m[0])) continue;
+      if (
+        f === 'src/lib/site.ts' &&
+        (ALLOWED.has(m[0]) ||
+          m[0].startsWith('https://coursera.org/verify/') ||
+          m[0].startsWith('https://www.coursera.org/account/accomplishments/certificate/'))
+      ) {
+        continue;
+      }
       console.error(`${f}: ${name}: ${m[0]}`);
       bad++;
     }
