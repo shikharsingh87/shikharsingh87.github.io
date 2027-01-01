@@ -213,9 +213,9 @@ export function DossierCard() {
           const zClass = offset === 0 ? 'z-30' : offset === 1 ? 'z-20' : 'z-10';
           const opacityClass = offset === 0 ? 'opacity-100' : offset === 1 ? 'opacity-80' : 'opacity-55';
 
-          // Staggered tab position left -> center -> right like a real folder deck
+          // Staggered tab position left -> center -> right (1 -> 2 -> 3)
           const tabPosition =
-            idx === 0 ? 'right-4' : idx === 1 ? 'right-[124px]' : 'left-5';
+            idx === 0 ? 'left-4' : idx === 1 ? 'left-1/2 -translate-x-1/2' : 'right-4';
 
           return (
             <div

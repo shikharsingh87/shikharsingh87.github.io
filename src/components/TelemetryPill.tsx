@@ -59,7 +59,7 @@ export function TelemetryPill() {
   const latest = events[0];
 
   return (
-    <div className="relative z-50 shrink-0 sm:fixed sm:right-5 sm:top-4">
+    <div className="relative z-50 shrink-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

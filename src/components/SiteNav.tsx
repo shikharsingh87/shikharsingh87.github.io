@@ -19,7 +19,7 @@ export function SiteNav({ variant }: { variant: 'home' | 'project' }) {
 
   return (
     <header className="fixed left-0 right-0 top-4 z-50 flex flex-col items-center px-4">
-      <div className="flex w-full items-center justify-between gap-2 sm:justify-center">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2">
         <ThemeToggle />
 
         <nav
