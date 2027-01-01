@@ -132,6 +132,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 [data-theme='light'] .text-white { color: #0F172A; }
+[data-theme='light'] .hover\:text-white:hover { color: #0F172A; }
+[data-theme='light'] .about-scrub span { color: rgba(15, 23, 42, 0.36); }
+[data-theme='light'] .about-scrub span.is-on { color: #0F172A; }
+[data-theme='light'] .about-scrub span.is-on.is-accent { color: #D97706; font-weight: 500; }
 [data-theme='light'] .text-zinc-100,
 [data-theme='light'] .text-zinc-200 { color: #1E293B; }
 [data-theme='light'] .text-zinc-300 { color: #334155; }
@@ -320,7 +324,9 @@ tbody tr:last-child td {
   .dot, .ping-dot::after, .hero-rise, .marquee-track, .rv, .jr-line, .prog, .svg-edge.dashed { animation: none !important; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .about-scrub span { color: #F4F4F5; transition: none; }
+  [data-theme='light'] .about-scrub span { color: #0F172A; transition: none; }
   .about-scrub span.is-accent { color: #F59E0B; }
+  [data-theme='light'] .about-scrub span.is-accent { color: #D97706; }
   .lift, .case-art, .case-scrim, .case-pill-cta, .dossier-card, .row { transition: none; }
   .lift:hover, .case-card:hover .case-art, .case-card:hover .case-pill-cta { transform: none; }
 }
